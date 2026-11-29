@@ -4,8 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titre|SoulSyncro — des rencontres qui commencent par ce que tu es}}</title>
-<meta name="description" content="{{description|SoulSyncro, l'application de rencontre ivoirienne qui rapproche les gens par leur personnalité, avec un fil pour partager ta vie. Badge de vérification, messagerie gratuite. Bientôt sur Google Play.}}">
+<meta name="description" content="{{description|SoulSyncro : la rencontre par la personnalité, et un fil pour partager ta vie. Badge de vérification, messagerie gratuite. Bientôt sur Google Play.}}">
 <link rel="canonical" href="{{=url}}">
+<!-- Ce qui s'affiche quand on partage le lien (WhatsApp, Facebook…). L'image vient de source/visuels/apercu.html. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SoulSyncro">
+<meta property="og:title" content="{{titre|SoulSyncro — des rencontres qui commencent par ce que tu es}}">
+<meta property="og:description" content="{{description|SoulSyncro : la rencontre par la personnalité, et un fil pour partager ta vie. Badge de vérification, messagerie gratuite. Bientôt sur Google Play.}}">
+<meta property="og:url" content="{{=url}}">
+<meta property="og:image" content="https://soulsyncro.ci/images/apercu-{{=lang}}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{apercu_alt|Le logo SoulSyncro, la phrase « Des rencontres qui commencent par ce que tu es, pas par une photo » et un couple à une terrasse d'Abidjan, photo générée par IA}}">
+<meta property="og:locale" content="{{=locale}}">
+<meta property="og:locale:alternate" content="{{=locale_autre}}">
+<meta name="twitter:card" content="summary_large_image">
+<!-- L'icône d'onglet est celle de l'application (soulsyncro/assets/icon.png). -->
+<link rel="icon" href="{{=racine}}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{=racine}}images/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{=racine}}apple-touch-icon.png">
 <link rel="alternate" hreflang="fr" href="https://soulsyncro.ci/">
 <link rel="alternate" hreflang="en" href="https://soulsyncro.ci/en/">
 <link rel="alternate" hreflang="x-default" href="https://soulsyncro.ci/">
@@ -566,7 +584,7 @@
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_1|Voir qui t'a liké}}</li>
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_2|Des likes sans limite}}</li>
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_3|Le détail de ton Sync Score}}</li>
-          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_4|Plus de coups de cœur et de profils par jour}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_4|Plus de coups de cœur, et plus de profils par jour}}</li>
         </ul></div>
         <div class="formule"><h3>Premium</h3><p class="accroche-formule">{{premium_accroche|L'expérience complète.}}</p><ul>
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{premium_1|Tout le VIP}}</li>

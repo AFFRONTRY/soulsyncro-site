@@ -33,4 +33,15 @@ for (const post of await page.$$('.post')) {
   await post.screenshot({ path: join(SORTIE, `${id}.webp`), type: 'webp', quality: 82 });
   console.log(`images/en/${id}.webp`);
 }
+
+// L'image d'aperçu de partage (og:image), 1200 × 630, en JPEG : WhatsApp ne lit
+// pas toujours le WebP. Elle se photographie à sa taille réelle.
+await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+await page.goto(pathToFileURL(join(ICI, 'apercu.html')).href, { waitUntil: 'networkidle0' });
+await page.evaluate(() => document.fonts.ready);
+for (const apercu of await page.$$('.apercu')) {
+  const id = await apercu.evaluate((e) => e.id);
+  await apercu.screenshot({ path: join(ICI, '..', '..', 'images', `${id}.jpg`), type: 'jpeg', quality: 86 });
+  console.log(`images/${id}.jpg`);
+}
 await navigateur.close();

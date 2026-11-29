@@ -24,6 +24,14 @@ Le français est la langue de référence. L'anglais est britannique, comme l'ap
   photographiés par `node source/visuels/rendre.mjs` (puppeteer-core, installé dans
   `E:\APP DE REMCONTRE\outils\puppeteer`).
 
+## L'aperçu de partage et les icônes
+
+- L'image qui s'affiche quand on partage le lien (WhatsApp, Facebook) : `images/apercu-fr.jpg`
+  et `images/apercu-en.jpg`, dessinées par `source/visuels/apercu.html` et photographiées par
+  le même `rendre.mjs`. Ni date ni « Bientôt » : elles restent justes après le lancement.
+- Les icônes (`favicon.ico`, `apple-touch-icon.png`, `images/icone-192.png`) sont tirées de
+  l'icône de l'application, `soulsyncro/assets/icon.png`.
+
 ⚠️ Le visuel « gratuit » porte « Bientôt sur Google Play » (`images/gratuit.webp`) et
 « Coming soon to Google Play » (`images/en/gratuit.webp`) dans l'image : à refaire le
 jour du lancement, sur le signal de l'exploitant.

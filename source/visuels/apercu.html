@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SoulSyncro — images d'aperçu de partage</title>
+<!--
+  L'image qui s'affiche quand on partage soulsyncro.ci sur WhatsApp, Facebook
+  ou ailleurs (balise og:image), en français et en anglais : 1200 × 630.
+  `rendre.mjs` les photographie en JPEG dans ../../images/apercu-<langue>.jpg :
+  WhatsApp ne lit pas toujours le WebP.
+
+  ⚠️ Ni date ni « Bientôt » : l'image reste juste après le lancement.
+  ⚠️ La photo de la terrasse est générée par IA, et l'image le dit.
+-->
+<style>
+@font-face{font-family:Fraunces;src:url(../../polices/fraunces-700.ttf)}
+@font-face{font-family:Cabin;font-weight:400;src:url(../../polices/cabin-400.ttf)}
+@font-face{font-family:Cabin;font-weight:700;src:url(../../polices/cabin-700.ttf)}
+html,body{margin:0;background:#E8DDD0}
+.apercu{position:relative;width:1200px;height:630px;overflow:hidden;background:#FDF7F0;font-family:Cabin,sans-serif;color:#2B1D14;margin-bottom:40px;display:grid;grid-template-columns:690px 510px}
+.texte{position:relative;padding:58px 0 0 64px}
+.signature{display:flex;align-items:center;gap:12px}
+.signature svg{width:62px;height:62px}
+.nom{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:44px;line-height:1;display:flex;align-items:baseline}
+.nom b{color:#B8502A;font-weight:700}
+.nom i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#1E6B52;margin-left:6px}
+.surtitre{margin-top:52px;font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#93401F}
+h1{margin:14px 40px 0 0;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:58px;line-height:1.1;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#B8502A;white-space:nowrap}
+.tissu{position:absolute;left:0;right:0;bottom:0;height:16px;background:
+  linear-gradient(45deg,transparent 37%,#FDF7F0 37% 63%,transparent 63%) 0 0/32px 16px,
+  repeating-linear-gradient(90deg,#B8502A 0 64px,#C98B2B 64px 96px,#2B1D14 96px 128px,#C98B2B 128px 160px)}
+.photo{position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.photo span{position:absolute;right:16px;bottom:30px;padding:6px 14px;border-radius:999px;background:rgba(27,18,13,.72);color:#fff;font-size:18px}
+/* Les traits de construction de l'emblème, en filigrane derrière le texte */
+.traces{position:absolute;left:330px;top:-140px;opacity:.16}
+</style>
+</head>
+<body>
+
+<template id="embleme">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c"><rect width="100" height="100" rx="31.25"/></clipPath></defs><rect width="100" height="100" rx="31.25" fill="#F7E4D9"/><g clip-path="url(#c)"><g fill="none" stroke="#B8502A" opacity=".32" stroke-width="1"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="26"/><line x1="0" y1="66" x2="100" y2="66"/><line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="2 2"/><line x1="50" y1="4" x2="5" y2="81.94"/><line x1="50" y1="4" x2="95" y2="81.94"/></g><g stroke="#B8502A" stroke-width="17" stroke-linecap="round"><line x1="45.75" y1="22.36" x2="18.25" y2="69.99"/><line x1="54.25" y1="22.36" x2="81.75" y2="69.99"/></g></g></svg>
+</template>
+<template id="traces">
+  <svg class="traces" width="560" height="560" viewBox="0 0 100 100" fill="none" stroke="#B8502A" stroke-width=".4"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="26"/><line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="1.5 1.5"/></svg>
+</template>
+
+<section class="apercu" id="apercu-fr">
+  <div class="texte">
+    <div class="signature" data-embleme><div class="nom">Soul<b>Syncro</b><i></i></div></div>
+    <div class="surtitre">Rencontre et réseau social · Côte d'Ivoire</div>
+    <h1>Des rencontres qui commencent par <em>ce que tu es</em>, pas par une photo.</h1>
+    <div class="tissu"></div>
+  </div>
+  <div class="photo"><img src="../../images/terrasse.webp" alt=""><span>Photo générée par IA</span></div>
+</section>
+
+<section class="apercu" id="apercu-en">
+  <div class="texte">
+    <div class="signature" data-embleme><div class="nom">Soul<b>Syncro</b><i></i></div></div>
+    <div class="surtitre">Dating and social network · Côte d'Ivoire</div>
+    <h1>Dating that starts with <em>who you are</em>, not with a photo.</h1>
+    <div class="tissu"></div>
+  </div>
+  <div class="photo"><img src="../../images/terrasse.webp" alt=""><span>AI-generated photo</span></div>
+</section>
+
+<script>
+for (const s of document.querySelectorAll('[data-embleme]')) s.prepend(document.getElementById('embleme').content.cloneNode(true));
+for (const s of document.querySelectorAll('.texte')) s.prepend(document.getElementById('traces').content.cloneNode(true));
+</script>
+</body>
+</html>

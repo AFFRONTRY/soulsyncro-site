@@ -9,7 +9,8 @@
 
 export const anglais = {
   titre: 'SoulSyncro — dating that starts with who you are',
-  description: 'SoulSyncro, the Ivorian dating app that brings people together by personality, with a feed to share your life. Verification badge, free messaging. Coming soon to Google Play.',
+  description: 'SoulSyncro: dating by personality, with a feed to share your life. Verification badge, free messaging. Coming soon to Google Play.',
+  apercu_alt: 'The SoulSyncro logo, the line “Dating that starts with who you are, not with a photo” and a couple on a terrace in Abidjan, AI-generated photo',
   aller: 'Skip to content',
   accueil: 'SoulSyncro, home',
   nav_comment: 'How it works',

@@ -52,8 +52,8 @@ if (profils.fr.length !== profils.en.length) erreurs.push('profils.mjs : pas le 
 
 // 2. Ce qui change d'une langue à l'autre, hors des textes.
 const LANGUES = {
-  fr: { fichier: 'index.html', racine: '', url: 'https://soulsyncro.ci/', lien_fr: './', lien_en: 'en/', lien_autre: 'en/', visuels: '' },
-  en: { fichier: 'en/index.html', racine: '../', url: 'https://soulsyncro.ci/en/', lien_fr: '../', lien_en: './', lien_autre: '../', visuels: 'en/' },
+  fr: { fichier: 'index.html', racine: '', url: 'https://soulsyncro.ci/', lien_fr: './', lien_en: 'en/', lien_autre: 'en/', visuels: '', locale: 'fr_FR', locale_autre: 'en_GB' },
+  en: { fichier: 'en/index.html', racine: '../', url: 'https://soulsyncro.ci/en/', lien_fr: '../', lien_en: './', lien_autre: '../', visuels: 'en/', locale: 'en_GB', locale_autre: 'fr_FR' },
 };
 
 const pages = {};
@@ -61,6 +61,7 @@ for (const [lang, l] of Object.entries(LANGUES)) {
   const premier = profils[lang][0];
   const valeurs = {
     lang, racine: l.racine, url: l.url, lien_fr: l.lien_fr, lien_en: l.lien_en, lien_autre: l.lien_autre, visuels: l.visuels,
+    locale: l.locale, locale_autre: l.locale_autre,
     courant_fr: lang === 'fr' ? 'aria-current="page"' : '',
     courant_en: lang === 'en' ? 'aria-current="page"' : '',
     profils: JSON.stringify(profils[lang]).replace(/</g, '\\u003c'),
