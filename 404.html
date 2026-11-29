@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- La page « introuvable » : GitHub Pages la sert pour toute adresse qui n'existe pas, à n'importe quelle
+     profondeur. D'où les chemins qui partent de la racine (/polices, /favicon.ico). Écrite à la main, dans
+     les deux langues à la fois : on ne sait pas laquelle la personne lisait. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · SoulSyncro</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FDF7F0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 700; font-display: swap; src: url(/polices/fraunces-700.ttf) format("truetype"); }
+  @font-face { font-family: "Cabin"; font-weight: 400; font-display: swap; src: url(/polices/cabin-400.ttf) format("truetype"); }
+  @font-face { font-family: "Cabin"; font-weight: 700; font-display: swap; src: url(/polices/cabin-700.ttf) format("truetype"); }
+  :root { --terre: #B8502A; --terre-fonce: #93401F; --terre-doux: #F7E4D9; --vert: #1E6B52; --fond: #FDF7F0; --carte: #FFFFFF; --bord: #E1D3C3; --texte: #2B1D14; --attenue: #56453A; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fond); color: var(--texte); font-family: "Cabin", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  main { flex: 1; display: grid; place-items: center; padding: 2.5rem 1rem; }
+  .boite { width: 100%; max-width: 34rem; text-align: center; }
+  .signature { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; margin-bottom: 2rem; }
+  .signature svg { width: 40px; height: 40px; }
+  .nom-marque { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1; color: var(--texte); display: inline-flex; align-items: baseline; }
+  .nom-marque .syncro { color: var(--terre); }
+  .nom-marque .point { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--vert); }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 28px; padding: 2.25rem 1.5rem; }
+  .code { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 4rem; line-height: 1; color: var(--terre); }
+  h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; line-height: 1.2; margin: 1rem 0 0.5rem; text-wrap: balance; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.25rem; margin-top: 0; }
+  p { margin: 0 0 1.5rem; color: var(--attenue); }
+  .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px; background: var(--terre); color: #fff; font-weight: 700; text-decoration: none; }
+  .bouton:hover { background: var(--terre-fonce); }
+  .bouton.discret { background: transparent; color: var(--terre-fonce); border: 1px solid var(--bord); }
+  .bouton.discret:hover { background: var(--terre-doux); }
+  a:focus-visible { outline: 3px solid var(--terre); outline-offset: 3px; }
+  hr { border: 0; border-top: 1px solid var(--bord); margin: 2rem 0; }
+  .tissu { height: 10px; background:
+      linear-gradient(45deg, transparent 37%, var(--fond) 37% 63%, transparent 63%) 0 0 / 20px 10px,
+      repeating-linear-gradient(90deg, #B8502A 0 40px, #C98B2B 40px 60px, #2B1D14 60px 80px, #C98B2B 80px 100px); }
+</style>
+</head>
+<body>
+<main>
+  <div class="boite">
+    <a class="signature" href="/" aria-label="SoulSyncro, accueil"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c"><rect width="100" height="100" rx="31.25"/></clipPath></defs><rect width="100" height="100" rx="31.25" fill="#F7E4D9"/><g clip-path="url(#c)"><g fill="none" stroke="#B8502A" opacity=".32" stroke-width="1"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="26"/><line x1="0" y1="66" x2="100" y2="66"/><line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="2 2"/><line x1="50" y1="4" x2="5" y2="81.94"/><line x1="50" y1="4" x2="95" y2="81.94"/></g><g stroke="#B8502A" stroke-width="17" stroke-linecap="round"><line x1="45.75" y1="22.36" x2="18.25" y2="69.99"/><line x1="54.25" y1="22.36" x2="81.75" y2="69.99"/></g></g></svg><span class="nom-marque" aria-hidden="true">Soul<span class="syncro">Syncro</span><span class="point"></span></span></a>
+    <div class="carte">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>Cette page n'existe pas.</h1>
+      <p>Le lien est peut-être ancien, ou mal recopié.</p>
+      <a class="bouton" href="/">Retour à l'accueil</a>
+      <hr>
+      <div lang="en">
+        <h2>This page doesn't exist.</h2>
+        <p>The link may be old, or mistyped.</p>
+        <a class="bouton discret" href="/en/">Back to the home page</a>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="tissu" aria-hidden="true"></div>
+</body>
+</html>

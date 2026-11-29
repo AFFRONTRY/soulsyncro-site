@@ -20,6 +20,7 @@ export const anglais = {
   nav_confiance: 'Trust',
   nav_formules: 'Plans',
   langue: 'Language',
+  menu: 'Menu',
   bouton_date: '20 December',
 
   accroche_surtitre: 'Dating and social network · Côte d\'Ivoire',

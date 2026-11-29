@@ -103,6 +103,20 @@
   .droite { display: flex; align-items: center; gap: 0.75rem; }
   @media (max-width: 520px) { .entete .bouton-petit { display: none; } }
 
+  /* Sous 1 140 points, le menu tient dans un bouton : il s'ouvre sous l'en-tête, sur toute la largeur */
+  .bouton-menu { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--bord); border-radius: 12px; background: var(--carte); color: var(--texte); cursor: pointer; }
+  .bouton-menu:focus-visible { outline: 3px solid var(--terre); outline-offset: 2px; }
+  .bouton-menu .fermer, .bouton-menu[aria-expanded="true"] .ouvrir { display: none; }
+  .bouton-menu[aria-expanded="true"] .fermer { display: block; }
+  @media (min-width: 1140px) { .bouton-menu { display: none; } }
+  @media (max-width: 1139.98px) {
+    .entete nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0.25rem 1rem 1rem; background: var(--fond); border-bottom: 1px solid var(--bord); box-shadow: 0 22px 30px -26px rgba(43, 29, 20, 0.55); }
+    .entete nav.ouvert { display: flex; }
+    .entete nav a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid color-mix(in srgb, var(--bord) 70%, transparent); font-size: 1.05rem; color: var(--texte); }
+    .entete nav a:last-child { border-bottom: 0; }
+  }
+  @media (min-width: 640px) and (max-width: 1139.98px) { .entete nav { padding-left: 1.5rem; padding-right: 1.5rem; } }
+
   /* Le commutateur de langue : deux liens, la langue affichée est pleine */
   .langues { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--bord); }
   .langues a { display: grid; place-items: center; min-width: 44px; min-height: 38px; padding: 0 0.65rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--attenue); text-decoration: none; }
@@ -114,6 +128,16 @@
   .bouton-plein { background: var(--terre); color: var(--sur-terre); }
   .bouton-plein:hover { background: var(--terre-fonce); transform: translateY(-1px); }
   .bouton-petit { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.92rem; white-space: nowrap; }
+  /* Sur les plus petits téléphones (320 points), le logo et les boutons se resserrent pour tenir sur une ligne.
+     Placé après les règles de l'en-tête, sinon elles reprennent le dessus. */
+  @media (max-width: 400px) {
+    .entete .contenu { gap: 0.5rem; }
+    .entete .signature svg { width: 28px; height: 28px; }
+    .entete .nom-marque { font-size: 20px; }
+    .droite { gap: 0.4rem; }
+    .langues a { min-width: 36px; padding: 0 0.4rem; }
+    .bouton-menu { width: 40px; height: 40px; }
+  }
 
   /* Accroche */
   .accroche { padding: 3rem 0 4rem; overflow: hidden; }
@@ -341,7 +365,7 @@
 <header class="entete">
   <div class="contenu">
     <a class="signature" href="#" aria-label="SoulSyncro, accueil"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cadre-embleme"><rect width="100" height="100" rx="31.25"/></clipPath></defs><rect class="fond" width="100" height="100" rx="31.25"/><g clip-path="url(#cadre-embleme)"><g class="traces"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="26"/><line x1="0" y1="66" x2="100" y2="66"/><line class="pointille" x1="50" y1="0" x2="50" y2="100"/><line x1="50" y1="4" x2="5" y2="81.94"/><line x1="50" y1="4" x2="95" y2="81.94"/></g><g class="jambes"><line x1="45.75" y1="22.36" x2="18.25" y2="69.99"/><line x1="54.25" y1="22.36" x2="81.75" y2="69.99"/></g></g></svg><span class="nom-marque" aria-hidden="true">Soul<span class="syncro">Syncro</span><span class="point"></span></span></a>
-    <nav aria-label="Sections">
+    <nav aria-label="Sections" id="menu-sections">
       <a href="#comment">Comment ça marche</a>
       <a href="#fil">Le Fil</a>
       <a href="#portrait">Ton portrait</a>
@@ -355,6 +379,7 @@
         <a href="en/" hreflang="en" lang="en" data-langue="en" aria-label="English" >EN</a>
       </div>
       <a class="bouton bouton-plein bouton-petit" href="#lancement">Le 20 décembre</a>
+      <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-sections" aria-label="Menu"><svg class="icone ouvrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icone fermer" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
   </div>
 </header>
@@ -663,6 +688,26 @@
       if (aime && !calme) { void bouton.offsetWidth; bouton.classList.add('bat'); }
     });
     bouton.addEventListener('animationend', function () { bouton.classList.remove('bat'); });
+  })();
+  (function () {
+    /* Le menu des petits écrans : il se ferme sur un lien, sur Échap (le focus revient au bouton) ou en touchant ailleurs */
+    var bouton = document.querySelector('.bouton-menu');
+    var menu = document.getElementById('menu-sections');
+    function fermer(rendreLeFocus) {
+      menu.classList.remove('ouvert');
+      bouton.setAttribute('aria-expanded', 'false');
+      if (rendreLeFocus) bouton.focus();
+    }
+    bouton.addEventListener('click', function () {
+      var ouvert = bouton.getAttribute('aria-expanded') !== 'true';
+      menu.classList.toggle('ouvert', ouvert);
+      bouton.setAttribute('aria-expanded', String(ouvert));
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) fermer(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('ouvert')) fermer(true); });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('ouvert') && !menu.contains(e.target) && !bouton.contains(e.target)) fermer(false);
+    });
   })();
   (function () {
     /* Le commutateur de langue retient le choix et garde la section en cours */

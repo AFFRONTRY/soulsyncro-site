@@ -24,6 +24,14 @@ Le français est la langue de référence. L'anglais est britannique, comme l'ap
   photographiés par `node source/visuels/rendre.mjs` (puppeteer-core, installé dans
   `E:\APP DE REMCONTRE\outils\puppeteer`).
 
+## Les autres fichiers à la racine
+
+- `404.html` : la page « introuvable », servie par GitHub Pages pour toute adresse qui n'existe
+  pas. Écrite à la main, dans les deux langues à la fois, avec des chemins qui partent de la
+  racine (`/polices/…`) puisqu'elle peut s'afficher à n'importe quelle profondeur.
+- `sitemap.xml` et `robots.txt` : le plan du site pour les moteurs de recherche (les deux pages
+  et leurs traductions). Cloudflare ajoute ses propres commentaires en tête du `robots.txt`.
+
 ## L'aperçu de partage et les icônes
 
 - L'image qui s'affiche quand on partage le lien (WhatsApp, Facebook) : `images/apercu-fr.jpg`
