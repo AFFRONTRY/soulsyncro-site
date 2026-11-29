@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="{{=lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titre|SoulSyncro — des rencontres qui commencent par ce que tu es}}</title>
+<meta name="description" content="{{description|SoulSyncro, l'application de rencontre ivoirienne qui rapproche les gens par leur personnalité, avec un fil pour partager ta vie. Badge de vérification, messagerie gratuite. Bientôt sur Google Play.}}">
+<link rel="canonical" href="{{=url}}">
+<link rel="alternate" hreflang="fr" href="https://soulsyncro.ci/">
+<link rel="alternate" hreflang="en" href="https://soulsyncro.ci/en/">
+<link rel="alternate" hreflang="x-default" href="https://soulsyncro.ci/">
+<meta name="theme-color" content="#FDF7F0">
+<meta name="color-scheme" content="light">
+<script>
+  /* La langue choisie une fois est gardée pour les visites suivantes, sur ce navigateur seulement. */
+  try { var langue = localStorage.getItem('soulsyncro.langue'); if ((langue === 'fr' || langue === 'en') && langue !== '{{=lang}}') location.replace('{{=lien_autre}}' + location.hash); } catch (e) {}
+</script>
+<link rel="preload" href="{{=racine}}polices/fraunces-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="{{=racine}}polices/cabin-400.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+  /* Polices de la marque, servies par le site lui-même : aucun appel à un tiers. */
+  @font-face { font-family: "Fraunces"; font-weight: 700; font-display: swap; src: url({{=racine}}polices/fraunces-700.ttf) format("truetype"); }
+  @font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url({{=racine}}polices/fraunces-600.ttf) format("truetype"); }
+  @font-face { font-family: "Cabin"; font-weight: 400; font-display: swap; src: url({{=racine}}polices/cabin-400.ttf) format("truetype"); }
+  @font-face { font-family: "Cabin"; font-weight: 700; font-display: swap; src: url({{=racine}}polices/cabin-700.ttf) format("truetype"); }
+
+  /* Jetons de couleur : ceux de l'application (src/theme/palettes.ts). */
+  :root {
+    --terre: #B8502A; --terre-fonce: #93401F; --terre-doux: #F7E4D9;
+    --vert: #1E6B52; --vert-doux: #DDEDE5; --ocre: #C98B2B; --brun: #2B1D14;
+    --fond: #FDF7F0; --carte: #FFFFFF; --surface: #F6EBDF; --bord: #E1D3C3;
+    --texte: #2B1D14; --attenue: #56453A; --pale: #736253;
+    --sur-terre: #FFFFFF;
+    --bloc: #2B1D14; --bloc-texte: #F6EBE1; --bloc-attenue: #D9C7B8; --bloc-carte: #3A2A1F;
+    --logo-nom: #2B1D14; --logo-syncro: #B8502A; --logo-point: #1E6B52; --logo-fond: #F7E4D9;
+    --ombre: 0 18px 50px -20px rgba(43, 29, 20, 0.35);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: "Cabin", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--terre); }
+  a:focus-visible, .bouton:focus-visible { outline: 3px solid var(--terre); outline-offset: 3px; border-radius: 10px; }
+  .contenu { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+  @media (min-width: 640px) { .contenu { padding: 0 1.5rem; } }
+  .aller-au-contenu { position: absolute; left: -999px; top: 0; background: var(--terre); color: var(--sur-terre); padding: 0.5rem 1rem; z-index: 10; }
+  .aller-au-contenu:focus { left: 1rem; top: 1rem; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
+  .surtitre { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terre); margin-bottom: 0.75rem; }
+  .icone { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* Le logo, comme dans l'application (Logo.tsx) */
+  .signature { display: inline-flex; align-items: center; text-decoration: none; }
+  .signature svg { flex: none; width: 36px; height: 36px; margin-right: 4px; }
+  .signature .fond { fill: var(--logo-fond); }
+  .signature .traces { fill: none; stroke: var(--logo-syncro); opacity: 0.32; }
+  .signature .traces * { stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .signature .pointille { stroke-dasharray: 2 2; }
+  .signature .jambes { stroke: var(--logo-syncro); stroke-width: 17; stroke-linecap: round; }
+  .nom-marque { font-family: "Fraunces", Georgia, serif; font-weight: 700; color: var(--logo-nom); white-space: nowrap; font-size: 26px; line-height: 1; display: inline-flex; align-items: baseline; }
+  .nom-marque .syncro { color: var(--logo-syncro); }
+  .nom-marque .point { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--logo-point); }
+  /* Dans une phrase : le logo sans l'emblème, à la taille du texte (PRODUIT.md, 20 nov. 2026) */
+  .nom-marque.en-ligne { font-size: 1.05em; display: inline; }
+  .nom-marque.en-ligne .point { width: 0.27em; height: 0.27em; margin-left: 0.12em; }
+
+  /* La bande tissée de la barre du bas : terre cuite, ocre et brun */
+  .tissu { height: 10px; background:
+      linear-gradient(45deg, transparent 37%, var(--fond) 37% 63%, transparent 63%) 0 0 / 20px 10px,
+      repeating-linear-gradient(90deg, #B8502A 0 40px, #C98B2B 40px 60px, #2B1D14 60px 80px, #C98B2B 80px 100px); }
+
+  /* En-tête */
+  .entete { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--fond) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--bord) 60%, transparent); }
+  .entete .contenu { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+  .entete nav { display: none; gap: 1.4rem; }
+  .entete nav a { color: var(--attenue); text-decoration: none; font-weight: 700; font-size: 0.93rem; white-space: nowrap; }
+  .entete nav a:hover { color: var(--terre); }
+  @media (min-width: 1140px) { .entete nav { display: flex; } }
+  .droite { display: flex; align-items: center; gap: 0.75rem; }
+  @media (max-width: 520px) { .entete .bouton-petit { display: none; } }
+
+  /* Le commutateur de langue : deux liens, la langue affichée est pleine */
+  .langues { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--bord); }
+  .langues a { display: grid; place-items: center; min-width: 44px; min-height: 38px; padding: 0 0.65rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--attenue); text-decoration: none; }
+  .langues a:not([aria-current]):hover { color: var(--terre); }
+  .langues a[aria-current="page"] { background: var(--terre); color: var(--sur-terre); }
+  .langues a:focus-visible { outline: 3px solid var(--terre); outline-offset: 2px; }
+
+  .bouton { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.7rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform 0.2s ease, background-color 0.2s ease; }
+  .bouton-plein { background: var(--terre); color: var(--sur-terre); }
+  .bouton-plein:hover { background: var(--terre-fonce); transform: translateY(-1px); }
+  .bouton-petit { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.92rem; white-space: nowrap; }
+
+  /* Accroche */
+  .accroche { padding: 3rem 0 4rem; overflow: hidden; }
+  .accroche .contenu { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .accroche .contenu { grid-template-columns: 1.1fr 0.9fr; } .accroche { padding: 5rem 0 6rem; } }
+  .accroche h1 { font-size: clamp(2.3rem, 6vw, 3.9rem); letter-spacing: -0.01em; }
+  .accroche h1 em { font-style: normal; color: var(--terre); }
+  .chapeau { font-size: 1.2rem; color: var(--attenue); margin: 1.25rem 0 2rem; max-width: 34rem; }
+  .lancement { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
+  .date { color: var(--attenue); font-size: 0.95rem; }
+  .date strong { color: var(--texte); }
+  .promesses { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .promesses li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--bord); font-size: 0.9rem; font-weight: 700; color: var(--attenue); }
+  .promesses .icone { width: 16px; height: 16px; color: var(--vert); }
+
+  /* L'illustration du téléphone */
+  .scene { position: relative; display: flex; justify-content: center; padding: 1rem 0; }
+  .scene::before { content: ""; position: absolute; inset: 8% 4%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--terre) 28%, transparent), transparent 68%); }
+  .telephone { position: relative; width: 280px; border-radius: 42px; padding: 12px; background: #1B120D; box-shadow: var(--ombre); animation: flotte 7s ease-in-out infinite; }
+  @keyframes flotte { 50% { transform: translateY(-8px); } }
+  .ecran { border-radius: 32px; overflow: hidden; background: #FDF7F0; color: #2B1D14; }
+  .ecran .barre { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 8px; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.05rem; }
+  .ecran .barre span { font-family: "Cabin", sans-serif; font-weight: 400; font-size: 0.75rem; color: #736253; }
+  .profil { margin: 0 12px; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid #E1D3C3; }
+  .portrait { height: 190px; position: relative; background: #EBC3AE; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
+  .profil .infos { transition: opacity 0.25s ease; }
+  .profil.change .portrait img, .profil.change .infos { opacity: 0; }
+  .verifie { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1E6B52; font-size: 0.72rem; font-weight: 700; }
+  .verifie .icone { width: 14px; height: 14px; }
+  .profil .infos { padding: 12px 14px 14px; }
+  .profil .nom { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.1rem; }
+  .profil .lieu { font-size: 0.78rem; color: #736253; }
+  .score { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 8px; padding: 4px 10px; border-radius: 999px; background: #DDEDE5; color: #1E6B52; font-size: 0.78rem; font-weight: 700; }
+  .score i { width: 8px; height: 8px; border-radius: 50%; background: #1E6B52; }
+  .raison { display: flex; gap: 6px; font-size: 0.8rem; line-height: 1.35; margin-top: 5px; }
+  .raison .icone { width: 14px; height: 14px; color: #1E6B52; margin-top: 2px; }
+  .raison.vigilance .icone { color: #8A5B17; }
+  .gestes { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 14px 0 12px; }
+  .geste { display: grid; place-items: center; padding: 0; border-radius: 50%; background: #fff; border: 1px solid #E1D3C3; box-shadow: 0 4px 12px -6px rgba(43,29,20,0.35); cursor: pointer; transition: transform 0.15s ease; }
+  .geste:hover { transform: scale(1.06); }
+  .geste:active { transform: scale(0.94); }
+  .geste:focus-visible { outline: 3px solid #B8502A; outline-offset: 3px; }
+  .gestes .grand { width: 52px; height: 52px; }
+  .gestes .petit { width: 44px; height: 44px; color: #C98B2B; }
+  .gestes .passer { color: #736253; }
+  .gestes .aimer { background: #B8502A; border-color: #B8502A; color: #fff; }
+  .ecran .tissu { --fond: #FDF7F0; }
+  .legende-illustration { text-align: center; font-size: 0.78rem; color: var(--pale); margin-top: 0.75rem; }
+
+  /* Sections */
+  section.bloc { padding: 4.5rem 0; }
+  section[id] { scroll-margin-top: 64px; }
+  @media (min-width: 900px) { section.bloc { padding: 6rem 0; } }
+  .titre-section { max-width: 40rem; margin-bottom: 2.75rem; }
+  .titre-section h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .titre-section p { color: var(--attenue); font-size: 1.1rem; margin: 1rem 0 0; }
+
+  .etapes { display: grid; gap: 1.25rem; counter-reset: etape; padding: 0; margin: 0; list-style: none; }
+  @media (min-width: 800px) { .etapes { grid-template-columns: repeat(3, 1fr); } }
+  .etapes li { background: var(--carte); border: 1px solid var(--bord); border-radius: 24px; padding: 1.75rem; }
+  .etapes li::before { counter-increment: etape; content: counter(etape); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--terre-doux); color: var(--terre); font-family: "Fraunces", serif; font-weight: 700; font-size: 1.3rem; margin-bottom: 1.1rem; }
+  .etapes h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  /* Une vraie capture de l'application, dans un petit téléphone qui dépasse de la carte */
+  .apercu { height: 250px; overflow: hidden; border-radius: 18px; background: linear-gradient(160deg, var(--terre-doux), #F3D3C1); display: flex; justify-content: center; padding-top: 22px; margin-bottom: 1.25rem; }
+  .mini-tel { width: 190px; flex: none; align-self: flex-start; border-radius: 26px; padding: 7px; background: #1B120D; box-shadow: var(--ombre); }
+  .mini-tel img { display: block; width: 100%; height: auto; border-radius: 20px; }
+  .etapes li { display: flex; flex-direction: column; }
+  /* En anglais seulement : les captures sont celles de l'application en français. */
+  .note-captures { margin: 1.25rem 0 0; color: var(--pale); font-size: 0.92rem; }
+  .note-captures:empty { display: none; }
+
+  /* Le Fil : le texte à gauche, le téléphone dessiné à droite */
+  .fil { background: var(--surface); }
+  .fil-grille { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 940px) { .fil-grille { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
+  .fil .titre-section { margin-bottom: 0; }
+  .points-fil { display: grid; gap: 1rem; margin-top: 2rem; }
+  @media (min-width: 600px) { .points-fil { grid-template-columns: repeat(2, 1fr); } }
+  .point-fil { background: var(--carte); border: 1px solid var(--bord); border-radius: 20px; padding: 1.25rem 1.35rem; }
+  .point-fil .pastille { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--terre-doux); color: var(--terre); margin-bottom: 0.8rem; }
+  .point-fil h3 { font-size: 1.12rem; margin-bottom: 0.3rem; }
+  .point-fil p { margin: 0; color: var(--attenue); font-size: 0.97rem; }
+  .note-fil { display: flex; gap: 0.55rem; margin: 1.25rem 0 0; color: var(--attenue); font-size: 0.97rem; }
+  .note-fil .icone { width: 19px; height: 19px; color: var(--vert); margin-top: 3px; }
+
+  /* L'écran du Fil, dessiné comme dans l'application */
+  .ecran-fil { position: relative; height: 640px; display: flex; flex-direction: column; }
+  .ecran-fil .defile { flex: 1; overflow: hidden; position: relative; }
+  .ecran-fil .defile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(rgba(253, 247, 240, 0), #FDF7F0); pointer-events: none; }
+  .statuts { display: flex; gap: 8px; padding: 16px 12px 6px; }
+  .statut { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 56px; font-size: 0.66rem; line-height: 1.2; }
+  .statut .rond { width: 50px; height: 50px; border-radius: 50%; padding: 2px; border: 2px solid #B8502A; overflow: hidden; }
+  .statut .rond img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .statut .ajouter { display: grid; place-items: center; border: 2px dashed #C9B8A6; background: #F7E4D9; color: #B8502A; }
+  .statut .ajouter .icone { width: 20px; height: 20px; }
+  .tete-fil { display: flex; align-items: center; gap: 10px; padding: 8px 12px 6px; }
+  .tete-fil .titre-fil { margin-right: auto; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.3rem; }
+  .tete-fil .cloche { width: 18px; height: 18px; }
+  .tete-fil .publier { display: inline-flex; align-items: center; gap: 3px; padding: 5px 11px 5px 8px; border-radius: 999px; background: #B8502A; color: #fff; font-size: 0.72rem; font-weight: 700; }
+  .tete-fil .publier .icone { width: 13px; height: 13px; }
+  .pub { padding: 8px 12px 6px; }
+  .pub .auteur { display: flex; align-items: center; gap: 8px; }
+  .pub .avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
+  .pub .qui { margin-right: auto; line-height: 1.2; }
+  .pub .qui b { display: block; font-size: 0.84rem; }
+  .pub .qui small { font-size: 0.68rem; color: #736253; }
+  .pub .sync { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1.5px solid #B8502A; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+  .pub .sync svg { width: 12px; height: 12px; fill: #B8502A; }
+  .pub .legende { margin: 7px 0; font-size: 0.8rem; line-height: 1.35; }
+  .pub .media { display: block; width: 100%; height: 140px; object-fit: cover; object-position: 50% 22%; border-radius: 14px; background: #EBC3AE; }
+  .pub .compteurs { display: flex; justify-content: space-between; margin: 7px 2px 3px; font-size: 0.68rem; color: #56453A; }
+  .pub .actions { display: flex; justify-content: space-around; border-top: 1px solid #E1D3C3; padding-top: 2px; }
+  .action { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; color: #2B1D14; font: inherit; font-size: 0.78rem; }
+  .action .icone { width: 17px; height: 17px; }
+  button.action { cursor: pointer; min-height: 32px; }
+  button.action:focus-visible { outline: 3px solid #B8502A; outline-offset: 1px; }
+  /* Le « J'aime » qui bat : il se serre, se remplit, rebondit, et un anneau s'en éloigne (0,34 s) */
+  .jaime .coeur path { fill: transparent; transition: fill 0.12s ease; }
+  .jaime[aria-pressed="true"] { color: #B8502A; }
+  .jaime[aria-pressed="true"] .coeur path { fill: #B8502A; }
+  .jaime .anneau { position: absolute; left: 10px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; border: 2px solid #B8502A; border-radius: 50%; opacity: 0; pointer-events: none; }
+  .jaime.bat .coeur { animation: bat 0.34s ease-out; }
+  .jaime.bat .anneau { animation: anneau 0.34s ease-out; }
+  @keyframes bat { 0% { transform: scale(1); } 30% { transform: scale(0.72); } 65% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  @keyframes anneau { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(2.3); opacity: 0; } }
+  /* La citation : pas quelqu'un, donc ni avatar ni bouton ; un serif, la teinte la plus sourde */
+  .citation-fil { margin: 6px 0; padding: 8px 16px 10px; background: #F6EBDF; border-top: 1px solid #E1D3C3; border-bottom: 1px solid #E1D3C3; }
+  .citation-fil .guillemet { height: 18px; font-family: Georgia, serif; font-size: 2rem; line-height: 1; color: #B8502A; opacity: 0.6; }
+  .citation-fil .texte { font-family: Georgia, "Times New Roman", serif; font-size: 0.86rem; line-height: 1.38; }
+  .citation-fil .sens { margin-top: 4px; font-size: 0.68rem; line-height: 1.3; color: #56453A; }
+  .citation-fil .qui-cite { margin-top: 6px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #56453A; }
+  .citation-fil .oeuvre { font-size: 0.62rem; color: #736253; }
+
+  /* Ton portrait : capture à côté du texte */
+  .duo { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 860px) { .duo { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; } }
+  .duo .vitrine { display: flex; justify-content: center; position: relative; padding: 1.5rem 0; }
+  .duo .vitrine::before { content: ""; position: absolute; inset: 0 8%; border-radius: 40px; background: var(--terre-doux); transform: rotate(-3deg); }
+  .duo .vitrine .mini-tel { position: relative; width: 250px; }
+  .liste-coches { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.75rem; }
+  .liste-coches li { display: flex; gap: 0.6rem; }
+  .liste-coches .icone { color: var(--vert); margin-top: 3px; }
+  .traits { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .traits span { padding: 0.35rem 0.85rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--bord); font-weight: 700; font-size: 0.9rem; color: var(--attenue); }
+
+  /* La confiance : la capture de la vérification à côté des garanties */
+  .confiance-grille { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 1000px) { .confiance-grille { grid-template-columns: 300px 1fr; gap: 3.5rem; } .confiance-grille .garanties { grid-template-columns: repeat(2, 1fr); } }
+  .confiance-grille .vitrine-sombre { display: flex; justify-content: center; }
+  .confiance-grille .mini-tel { width: 250px; background: #000; box-shadow: 0 20px 60px -20px rgba(0,0,0,0.8); }
+
+  /* La carte finale, avec la photo */
+  .final .carte-finale.avec-photo { display: grid; padding: 0; overflow: hidden; text-align: left; }
+  @media (min-width: 900px) { .final .carte-finale.avec-photo { grid-template-columns: 1fr 1fr; } }
+  .avec-photo figure { margin: 0; position: relative; min-height: 260px; }
+  .avec-photo figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .avec-photo figcaption { position: absolute; left: 12px; bottom: 12px; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(27, 18, 13, 0.7); color: #fff; font-size: 0.75rem; }
+  .avec-photo .texte-final { padding: 2.75rem 2rem; }
+  @media (min-width: 900px) { .avec-photo .texte-final { padding: 3.5rem 3rem; } }
+  .avec-photo .texte-final p { margin-left: 0; margin-right: 0; }
+  .etapes p { margin: 0; color: var(--attenue); }
+
+  .confiance { background: var(--bloc); color: var(--bloc-texte); }
+  .confiance .surtitre { color: #E1794F; }
+  .confiance .titre-section p { color: var(--bloc-attenue); }
+  .garanties { display: grid; gap: 1rem; }
+  @media (min-width: 700px) { .garanties { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1050px) { .garanties { grid-template-columns: repeat(4, 1fr); } }
+  .garantie { background: var(--bloc-carte); border-radius: 22px; padding: 1.5rem; }
+  .garantie .pastille { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(225, 121, 79, 0.16); color: #E1794F; margin-bottom: 1rem; }
+  .garantie h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+  .garantie p { margin: 0; color: var(--bloc-attenue); font-size: 0.97rem; }
+
+  .formules { display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .formules { grid-template-columns: repeat(3, 1fr); } }
+  .formule { background: var(--carte); border: 1px solid var(--bord); border-radius: 24px; padding: 1.75rem; display: flex; flex-direction: column; }
+  .formule.mise-en-avant { border: 2px solid var(--terre); position: relative; }
+  .formule h3 { font-size: 1.45rem; }
+  .formule .accroche-formule { color: var(--attenue); margin: 0.35rem 0 1.25rem; }
+  .formule ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .formule li { display: flex; gap: 0.55rem; }
+  .formule li .icone { width: 19px; height: 19px; color: var(--vert); margin-top: 3px; }
+  .etiquette { position: absolute; top: -13px; left: 1.5rem; background: var(--terre); color: var(--sur-terre); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.75rem; border-radius: 999px; letter-spacing: 0.04em; }
+  .paiement { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: var(--surface); color: var(--attenue); }
+  .paiement .icone { color: var(--terre); }
+
+  /* Diaporama des visuels : défilement au doigt, boutons et clavier, jamais automatique */
+  .images { background: var(--surface); }
+  .carrousel { position: relative; }
+  .piste { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0.25rem 0 1.25rem; scrollbar-width: none; }
+  .piste::-webkit-scrollbar { display: none; }
+  .piste:focus-visible { outline: 3px solid var(--terre); outline-offset: 4px; border-radius: 20px; }
+  .diapo { flex: 0 0 78%; margin: 0; scroll-snap-align: start; }
+  @media (min-width: 640px) { .diapo { flex-basis: calc((100% - 1rem) / 2); } }
+  @media (min-width: 1000px) { .diapo { flex-basis: calc((100% - 2rem) / 3); } }
+  .diapo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 20px; border: 1px solid var(--bord); box-shadow: 0 14px 34px -22px rgba(43, 29, 20, 0.45); background: var(--fond); }
+  .commandes { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; }
+  .fleches { display: flex; gap: 0.6rem; }
+  .fleche { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--bord); background: var(--carte); color: var(--texte); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .fleche:hover:not(:disabled) { background: var(--terre); color: var(--sur-terre); border-color: var(--terre); }
+  .fleche:focus-visible { outline: 3px solid var(--terre); outline-offset: 3px; }
+  .fleche:disabled { opacity: 0.35; cursor: default; }
+  .compteur { color: var(--attenue); font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .piste { scroll-behavior: auto; } }
+
+  .final { text-align: center; }
+  .final .carte-finale { background: var(--terre-doux); border-radius: 32px; padding: 3.5rem 1.5rem; }
+  .final h2 { font-size: clamp(2rem, 5vw, 3rem); }
+  .final p { color: var(--attenue); font-size: 1.1rem; max-width: 34rem; margin: 1rem auto 2rem; }
+  .final .petit-texte { font-size: 0.9rem; margin: 1.5rem auto 0; }
+
+  footer { padding: 3rem 0 2.5rem; border-top: 1px solid var(--bord); color: var(--pale); font-size: 0.92rem; }
+  footer .contenu { display: grid; gap: 1.5rem; }
+  @media (min-width: 800px) { footer .contenu { grid-template-columns: 1fr auto; align-items: start; } }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  footer nav a { color: var(--attenue); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  footer nav a:hover { color: var(--terre); }
+  footer p { margin: 0.75rem 0 0; }
+</style>
+</head>
+<body>
+<a class="aller-au-contenu" href="#contenu">{{aller|Aller au contenu}}</a>
+
+<header class="entete">
+  <div class="contenu">
+    <a class="signature" href="#" aria-label="{{accueil|SoulSyncro, accueil}}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cadre-embleme"><rect width="100" height="100" rx="31.25"/></clipPath></defs><rect class="fond" width="100" height="100" rx="31.25"/><g clip-path="url(#cadre-embleme)"><g class="traces"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="26"/><line x1="0" y1="66" x2="100" y2="66"/><line class="pointille" x1="50" y1="0" x2="50" y2="100"/><line x1="50" y1="4" x2="5" y2="81.94"/><line x1="50" y1="4" x2="95" y2="81.94"/></g><g class="jambes"><line x1="45.75" y1="22.36" x2="18.25" y2="69.99"/><line x1="54.25" y1="22.36" x2="81.75" y2="69.99"/></g></g></svg><span class="nom-marque" aria-hidden="true">Soul<span class="syncro">Syncro</span><span class="point"></span></span></a>
+    <nav aria-label="Sections">
+      <a href="#comment">{{nav_comment|Comment ça marche}}</a>
+      <a href="#fil">{{nav_fil|Le Fil}}</a>
+      <a href="#portrait">{{nav_portrait|Ton portrait}}</a>
+      <a href="#images">{{nav_images|En images}}</a>
+      <a href="#confiance">{{nav_confiance|La confiance}}</a>
+      <a href="#formules">{{nav_formules|Les formules}}</a>
+    </nav>
+    <div class="droite">
+      <div class="langues" role="group" aria-label="{{langue|Langue}}">
+        <a href="{{=lien_fr}}" hreflang="fr" lang="fr" data-langue="fr" aria-label="Français" {{=courant_fr}}>FR</a>
+        <a href="{{=lien_en}}" hreflang="en" lang="en" data-langue="en" aria-label="English" {{=courant_en}}>EN</a>
+      </div>
+      <a class="bouton bouton-plein bouton-petit" href="#lancement">{{bouton_date|Le 20 décembre}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="accroche">
+    <div class="contenu">
+      <div>
+        <span class="surtitre">{{accroche_surtitre|Rencontre et réseau social · Côte d'Ivoire}}</span>
+        <h1>{{accroche_titre|Des rencontres qui commencent par <em>ce que tu es</em>, pas par une photo.}}</h1>
+        <p class="chapeau">{{accroche_chapeau|Un test de personnalité, un Sync Score qui te dit pourquoi vous allez bien ensemble, et un fil pour suivre la vie de ceux qui te correspondent. Avec un badge qui prouve que la personne en face est bien réelle.}}</p>
+        <div class="lancement">
+          <a class="bouton bouton-plein" href="#lancement"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>{{bientot|Bientôt sur Google Play}}</a>
+          <span class="date">{{date_lancement|Lancement le <strong>20 décembre 2026</strong> · Android}}</span>
+        </div>
+        <ul class="promesses">
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{promesse_gratuite|Gratuite}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{promesse_fil|Un fil et des statuts}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{promesse_messagerie|Messagerie gratuite}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{promesse_badge|Badge de vérification}}</li>
+        </ul>
+      </div>
+
+      <figure class="scene" style="margin:0">
+        <div>
+          <div class="telephone">
+            <div class="ecran">
+              <div class="barre" aria-hidden="true">{{decouverte|Découverte}} <span>Abidjan</span></div>
+              <div class="profil" aria-live="polite">
+                <div class="portrait">
+                  <img id="profil-photo" src="{{=racine}}images/profil-{{=p_photo}}.webp" width="512" height="400" alt="{{=p_alt}}">
+                  <span class="verifie"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>{{verifie|Profil vérifié}}</span>
+                </div>
+                <div class="infos">
+                  <div class="nom" id="profil-nom">{{=p_nom}}</div>
+                  <div class="lieu" id="profil-lieu">{{=p_lieu}}</div>
+                  <div class="score"><i></i><span id="profil-score">{{=p_score}}</span></div>
+                  <div class="raison"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="profil-r1">{{=p_r1}}</span></div>
+                  <div class="raison"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="profil-r2">{{=p_r2}}</span></div>
+                  <div class="raison vigilance"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span id="profil-v">{{=p_v}}</span></div>
+                </div>
+              </div>
+              <div class="gestes">
+                <button type="button" class="geste grand passer" aria-label="{{geste_passer|Passer : voir le profil suivant}}"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="geste petit" aria-label="{{geste_coeur|Coup de cœur : voir le profil suivant}}"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+                <button type="button" class="geste grand aimer" aria-label="{{geste_aimer|Aimer : voir le profil suivant}}"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+              </div>
+              <div class="tissu" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption class="legende-illustration">{{legende_decouverte|Illustration · visages générés par IA, profils fictifs<br>Touche les boutons pour voir un autre profil}}</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="tissu" aria-hidden="true"></div>
+
+  <section class="bloc" id="comment">
+    <div class="contenu">
+      <div class="titre-section">
+        <span class="surtitre">{{comment_surtitre|Comment ça marche}}</span>
+        <h2>{{comment_titre|On ne te classe pas sur une photo.}}</h2>
+        <p>{{comment_texte|[[marque]] rapproche les gens par ce qu'ils sont : leur caractère et les valeurs qui comptent pour eux.}}</p>
+      </div>
+      <ol class="etapes">
+        <li><div class="apercu"><div class="mini-tel"><img src="{{=racine}}images/ecran-test.webp" width="480" height="1067" alt="{{alt_test|Capture de l'application : une mise en situation du test de personnalité, avec quatre réponses possibles}}" loading="lazy"></div></div><h3>{{etape1_titre|Réponds au test}}</h3><p>{{etape1_texte|26 mises en situation de la vie courante à l'inscription : 20 sur ta personnalité, 6 sur tes valeurs.}}</p></li>
+        <li><div class="apercu"><div class="mini-tel"><img src="{{=racine}}images/ecran-decouverte.webp" width="480" height="1067" alt="{{alt_decouverte|Capture de l'application : un profil dans la découverte, son Sync Score et ce qui vous rapproche}}" loading="lazy"></div></div><h3>{{etape2_titre|Découvre ton Sync Score}}</h3><p>{{etape2_texte|Pour chaque profil, ta compatibilité et ses raisons : ce qui vous rapproche, et le point de vigilance s'il y en a un.}}</p></li>
+        <li><div class="apercu"><div class="mini-tel"><img src="{{=racine}}images/ecran-fiche.webp" width="480" height="1067" alt="{{alt_fiche|Capture de l'application : la fiche d'un profil, avec son Sync Score et les raisons du match}}" loading="lazy"></div></div><h3>{{etape3_titre|Écris à tes matchs}}</h3><p>{{etape3_texte|Quand l'intérêt est réciproque, la conversation s'ouvre. Écrire est gratuit, pour tout le monde.}}</p></li>
+      </ol>
+      <p class="note-captures">{{note_captures|}}</p>
+    </div>
+  </section>
+
+  <section class="bloc fil" id="fil" aria-labelledby="titre-fil">
+    <div class="contenu fil-grille">
+      <div>
+        <div class="titre-section">
+          <span class="surtitre">{{fil_surtitre|Le Fil}}</span>
+          <h2 id="titre-fil">{{fil_titre|Pas seulement des profils.}}</h2>
+          <p>{{fil_texte|Entre deux rencontres, il y a le Fil. Tu y vois la vie des gens qui te correspondent : leurs photos, leurs vidéos, leurs statuts. Et tu partages la tienne.}}</p>
+        </div>
+        <div class="points-fil">
+          <div class="point-fil"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>{{fil_point1_titre|Des gens qui te correspondent}}</h3><p>{{fil_point1_texte|Les profils compatibles de ta zone, tes matchs et les personnes que tu suis. Pas de fil public ouvert à tous.}}</p></div>
+          <div class="point-fil"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div><h3>{{fil_point2_titre|Photos, vidéos, statuts}}</h3><p>{{fil_point2_texte|Partage ton quotidien. Un statut s'efface au bout de 24 heures.}}</p></div>
+          <div class="point-fil"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><h3>{{fil_point3_titre|J'aime et commentaires}}</h3><p>{{fil_point3_texte|Fais connaissance avant même un match.}}</p></div>
+          <div class="point-fil"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div><h3>{{fil_point4_titre|Des citations sur l'amour}}</h3><p>{{fil_point4_texte|Entre les publications, toujours avec leur source.}}</p></div>
+        </div>
+        <p class="note-fil"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>{{fil_note|Comme partout dans l'application, rien n'en sort : ni bouton de partage, ni capture d'écran.}}</span></p>
+      </div>
+
+      <figure class="scene" style="margin:0">
+        <div>
+          <div class="telephone">
+            <div class="ecran ecran-fil">
+              <div class="defile">
+                <div class="statuts" aria-hidden="true">
+                  <div class="statut"><span class="rond ajouter"><svg class="icone" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>{{statut_ajouter|Ajouter}}</div>
+                  <div class="statut"><span class="rond"><img src="{{=racine}}images/profil-salimata.webp" alt=""></span>Salimata</div>
+                  <div class="statut"><span class="rond"><img src="{{=racine}}images/profil-kouadio.webp" alt=""></span>Kouadio</div>
+                  <div class="statut"><span class="rond"><img src="{{=racine}}images/profil-prisca.webp" alt=""></span>Prisca</div>
+                </div>
+                <div class="tete-fil" aria-hidden="true"><span class="titre-fil">{{fil_ecran_titre|Fil}}</span><svg class="icone cloche" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="publier"><svg class="icone" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>{{publier|Publier}}</span></div>
+
+                <article class="pub">
+                  <div class="auteur">
+                    <img class="avatar" src="{{=racine}}images/profil-salimata.webp" alt="">
+                    <div class="qui"><b>Salimata</b><small>{{pub1_quand|3 h}}</small></div>
+                    <span class="sync" role="img" aria-label="{{pub1_sync_aria|Sync Score 89, forte}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span aria-hidden="true">{{pub1_sync|89 forte}}</span></span>
+                  </div>
+                  <p class="legende">{{pub1_legende|Nouvelle robe terminée cette nuit. Je suis fière d'elle.}}</p>
+                  <img class="media" src="{{=racine}}images/fil-robe.webp" width="560" height="700" alt="{{pub1_alt|Photo générée par IA : Salimata dans la robe qu'elle vient de terminer, le soir en terrasse}}" loading="lazy">
+                  <div class="compteurs" aria-live="polite"><span><span id="nb-jaime">12</span> {{mot_jaime|j'aime}}</span><span>{{pub1_commentaires|3 commentaires}}</span></div>
+                  <div class="actions">
+                    <button type="button" class="action jaime" aria-pressed="false"><svg class="icone coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="anneau" aria-hidden="true"></span>{{bouton_jaime|J'aime}}</button>
+                    <span class="action" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>{{bouton_commenter|Commenter}}</span>
+                  </div>
+                </article>
+
+                <div class="citation-fil" lang="fr">
+                  <div class="guillemet" aria-hidden="true">“</div>
+                  <div class="texte">Le mariage est comme une arachide&nbsp;: il faut la casser pour voir ce qu'il y a dedans.</div>
+                  <div class="sens">On ne juge pas une union du dehors. On ne la connaît que du dedans.</div>
+                  <div class="qui-cite">Proverbe akan</div>
+                  <div class="oeuvre">Bu Me Be&nbsp;: proverbes akan, Appiah et al., 2007</div>
+                </div>
+
+                <article class="pub">
+                  <div class="auteur">
+                    <img class="avatar" src="{{=racine}}images/profil-kouadio.webp" alt="">
+                    <div class="qui"><b>Kouadio</b><small>{{pub2_quand|Hier}}</small></div>
+                    <span class="sync" role="img" aria-label="{{pub2_sync_aria|Sync Score 74, bonne}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span aria-hidden="true">{{pub2_sync|74 bonne}}</span></span>
+                  </div>
+                  <p class="legende">{{pub2_legende|Clôture des comptes terminée. Ce week-end, je souffle.}}</p>
+                  <img class="media" src="{{=racine}}images/fil-commande.webp" width="560" height="747" alt="{{pub2_alt|Photo générée par IA : Kouadio sourit en lisant un message sur son téléphone}}" loading="lazy">
+                </article>
+              </div>
+              <div class="tissu" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption class="legende-illustration">{{legende_fil|Illustration · images générées par IA, profils fictifs<br>Touche « J'aime »}}</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloc" id="portrait" aria-labelledby="titre-portrait">
+    <div class="contenu duo">
+      <div class="vitrine"><div class="mini-tel"><img src="{{=racine}}images/ecran-portrait.webp" width="480" height="1067" alt="{{alt_portrait|Capture de l'application : le portrait de personnalité, avec les cinq traits et leurs scores}}" loading="lazy"></div></div>
+      <div>
+        <span class="surtitre">{{portrait_surtitre|Ton portrait}}</span>
+        <h2 id="titre-portrait" style="font-size: clamp(1.8rem, 4vw, 2.6rem)">{{portrait_titre|Apprends à te connaître, avant de rencontrer.}}</h2>
+        <p class="chapeau" style="margin-bottom:0">{{portrait_texte|Après le test, l'application dessine ton portrait : tes cinq grands traits de personnalité, expliqués avec des mots simples.}}</p>
+        <div class="traits" aria-label="{{traits_aria|Les cinq traits}}"><span>{{trait_ouverture|Ouverture}}</span><span>{{trait_organisation|Organisation}}</span><span>{{trait_bienveillance|Bienveillance}}</span><span>{{trait_energie|Énergie sociale}}</span><span>{{trait_serenite|Sérénité}}</span></div>
+        <ul class="liste-coches">
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{{portrait_coche1|Ton portrait n'est montré qu'à toi. Les autres voient seulement ce qui vous rapproche.}}</span></li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{{portrait_coche2|Aucune bonne ni mauvaise réponse : le test décrit, il ne juge pas.}}</span></li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{{portrait_coche3|Des questions en plus, quand tu veux, pour affiner tes Sync Scores.}}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc images" id="images" aria-labelledby="titre-images">
+    <div class="contenu">
+      <div class="titre-section">
+        <span class="surtitre">{{images_surtitre|En images}}</span>
+        <h2 id="titre-images">{{images_titre|Ce qui t'attend dans l'application.}}</h2>
+      </div>
+      <div class="carrousel" role="region" aria-roledescription="{{carrousel|carrousel}}" aria-label="{{carrousel_aria|Visuels de l'application}}">
+        <div class="piste" tabindex="0" aria-label="{{piste_aria|Fais défiler les visuels}}">
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="1 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}vigilance.webp" width="720" height="900" alt="{{alt_vigilance|Ce qui vous rapproche, et ce dont il vaut mieux parler tôt : ton Sync Score te dit les deux.}}"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="2 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}coeur.webp" width="720" height="900" alt="{{alt_coeur|Un profil à la fois, et un coup de cœur qui compte : passer, coup de cœur, aimer.}}"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="3 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}criteres.webp" width="720" height="900" alt="{{alt_criteres|Ce qui compte pour toi compte dans les deux sens : les enfants, la foi, le mariage, l'alcool.}}"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="4 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}engagement.webp" width="720" height="900" alt="{{alt_engagement|Contre les arnaques et les faux profils : badge par geste vérifié par une personne, photo principale où l'on doit te voir, adresses jetables refusées, compte banni qui ne revient pas.}}" loading="lazy"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="5 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}confirmer.webp" width="720" height="900" alt="{{alt_confirmer|Un doute sur ses photos ? Demande une confirmation, sans dire qui l'a demandée.}}" loading="lazy"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="6 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}prudence.webp" width="720" height="900" alt="{{alt_prudence|Même pour une urgence : l'application rappelle de ne jamais envoyer d'argent à quelqu'un que tu n'as pas rencontré.}}" loading="lazy"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="7 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}quartier.webp" width="720" height="900" alt="{{alt_quartier|Ton quartier, seulement pour tes matchs. Ta position exacte n'est jamais enregistrée.}}" loading="lazy"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="8 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}capture.webp" width="720" height="900" alt="{{alt_capture|Pas de capture, pas de partage : capture d'écran bloquée et aucun bouton de partage.}}" loading="lazy"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="9 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}carnet.webp" width="720" height="900" alt="{{alt_carnet|Ton carnet de rencontres, rien que pour toi : personne ne voit ces notes.}}" loading="lazy"></figure>
+          <figure class="diapo" role="group" aria-roledescription="{{diapositive|diapositive}}" aria-label="10 {{sur|sur}} 10"><img src="{{=racine}}images/{{=visuels}}gratuit.webp" width="720" height="900" alt="{{alt_gratuit|On ne fait pas payer une conversation : la messagerie est gratuite à tous les niveaux.}}" loading="lazy"></figure>
+        </div>
+        <div class="commandes">
+          <span class="compteur" aria-live="polite"><span id="diapo-actuelle">1</span> / 10</span>
+          <div class="fleches">
+            <button class="fleche" type="button" id="precedente" aria-label="{{precedent|Visuel précédent}}"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="fleche" type="button" id="suivante" aria-label="{{suivant|Visuel suivant}}"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc confiance" id="confiance">
+    <div class="contenu">
+      <div class="titre-section">
+        <span class="surtitre">{{confiance_surtitre|La confiance d'abord}}</span>
+        <h2>{{confiance_titre|Des gens réels, et une application qui te protège.}}</h2>
+        <p>{{confiance_texte|Sur une application de rencontre, la confiance est ce qui compte le plus. Tout a été construit autour d'elle.}}</p>
+      </div>
+      <div class="confiance-grille">
+      <div class="vitrine-sombre"><div class="mini-tel"><img src="{{=racine}}images/ecran-verification.webp" width="480" height="1067" alt="{{alt_verification|Capture de l'application : l'écran « Vérifier mon profil », qui demande un geste au hasard}}" loading="lazy"></div></div>
+      <div class="garanties">
+        <div class="garantie"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div><h3>{{garantie1_titre|Un badge par geste}}</h3><p>{{garantie1_texte|Fais devant la caméra un geste tiré au hasard : une personne de l'équipe le vérifie. Une photo préparée à l'avance ne peut pas le faire.}}</p></div>
+        <div class="garantie"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>{{garantie2_titre|Une modération réelle}}</h3><p>{{garantie2_texte|Les photos et les vidéos sont analysées, et chaque signalement est traité par une personne sous 48 heures.}}</p></div>
+        <div class="garantie"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>{{garantie3_titre|Prudence sur l'argent}}</h3><p>{{garantie3_texte|Quand un message parle d'argent, l'application te rappelle de ne jamais en envoyer à quelqu'un que tu n'as pas rencontré.}}</p></div>
+        <div class="garantie"><div class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>{{garantie4_titre|Ta vie privée}}</h3><p>{{garantie4_texte|Pas de capture d'écran, rien ne sort de l'application, et tu effaces ton compte toi-même quand tu veux.}}</p></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="formules">
+    <div class="contenu">
+      <div class="titre-section">
+        <span class="surtitre">{{formules_surtitre|Les formules}}</span>
+        <h2>{{formules_titre|Gratuite pour commencer. La conversation, gratuite pour toujours.}}</h2>
+        <p>{{formules_texte|Les abonnements donnent plus de visibilité et de découvertes, jamais le droit de parler.}}</p>
+      </div>
+      <div class="formules">
+        <div class="formule"><h3>{{gratuit|Gratuit}}</h3><p class="accroche-formule">{{gratuit_accroche|Tout l'essentiel.}}</p><ul>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{gratuit_1|Le test et ton portrait de personnalité}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{gratuit_2|La découverte et le Sync Score}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{gratuit_3|La messagerie, sans rien payer}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{gratuit_4|Le fil, les statuts et le carnet de rencontres}}</li>
+        </ul></div>
+        <div class="formule mise-en-avant"><h3>VIP</h3><p class="accroche-formule">{{vip_accroche|Pour savoir qui s'intéresse à toi.}}</p><ul>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_1|Voir qui t'a liké}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_2|Des likes sans limite}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_3|Le détail de ton Sync Score}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{vip_4|Plus de coups de cœur et de profils par jour}}</li>
+        </ul></div>
+        <div class="formule"><h3>Premium</h3><p class="accroche-formule">{{premium_accroche|L'expérience complète.}}</p><ul>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{premium_1|Tout le VIP}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{premium_2|Un fil sans annonces}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{premium_3|Encore plus de coups de cœur}}</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{premium_4|Le signe Premium sur ton profil}}</li>
+        </ul></div>
+      </div>
+      <div class="paiement"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>{{paiement|Paiement par Orange Money, MTN, Wave ou carte bancaire, directement dans l'application. Le premier mois est à moitié prix.}}</div>
+    </div>
+  </section>
+
+  <section class="bloc final" id="lancement">
+    <div class="contenu">
+      <div class="carte-finale avec-photo">
+        <figure><img src="{{=racine}}images/terrasse.webp" width="900" height="900" loading="lazy" alt="{{alt_terrasse|Un couple souriant à une terrasse, au bord de la lagune d'Abidjan, le soir}}"><figcaption>{{photo_ia|Photo générée par IA}}</figcaption></figure>
+        <div class="texte-final">
+        <span class="surtitre">{{final_surtitre|Lancement}}</span>
+        <h2>{{final_titre|Rendez-vous le 20 décembre.}}</h2>
+        <p>{{final_texte|[[marque]] arrive sur Google Play pour Android, à Abidjan d'abord. Inscription avec un numéro ivoirien ou une adresse e-mail.}}</p>
+        <span class="bouton bouton-plein" aria-disabled="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>{{bientot|Bientôt sur Google Play}}</span>
+        <p class="petit-texte">{{final_petit|Réservée aux personnes majeures · En français et en anglais · Une question ?}} <a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="tissu" aria-hidden="true"></div>
+<footer>
+  <div class="contenu">
+    <div>
+      <span class="signature" aria-label="SoulSyncro"><span class="nom-marque" aria-hidden="true">Soul<span class="syncro">Syncro</span><span class="point"></span></span></span>
+      <p>AFFRONTRY — RCCM CI-ABJ-05-2026 — Abidjan, Cocody, 2 Plateaux.<br><a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a> · +225 07 87 07 64 83</p>
+    </div>
+    <nav aria-label="Documents">
+      <a href="https://affrontry.github.io/soulsyncro-legal/confidentialite.html">{{pied_confidentialite|Confidentialité}}</a>
+      <a href="https://affrontry.github.io/soulsyncro-legal/cgu.html">{{pied_cgu|Conditions d'utilisation}}</a>
+      <a href="mailto:contact@soulsyncro.ci">{{pied_ecrire|Nous écrire}}</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function () {
+    /* Les trois profils fictifs de la découverte (source/profils.mjs) */
+    var profils = {{=profils}};
+    var racine = '{{=racine}}';
+    var i = 0, carte = document.querySelector('.profil');
+    function poser(p) {
+      var photo = document.getElementById('profil-photo');
+      photo.src = racine + 'images/profil-' + p.photo + '.webp'; photo.alt = p.alt;
+      ['nom', 'lieu', 'score', 'r1', 'r2', 'v'].forEach(function (k) { document.getElementById('profil-' + k).textContent = p[k]; });
+    }
+    profils.forEach(function (p) { new Image().src = racine + 'images/profil-' + p.photo + '.webp'; });
+    document.querySelectorAll('.geste').forEach(function (b) {
+      b.addEventListener('click', function () {
+        i = (i + 1) % profils.length;
+        if (calme) { poser(profils[i]); return; }
+        carte.classList.add('change');
+        setTimeout(function () { poser(profils[i]); carte.classList.remove('change'); }, 250);
+      });
+    });
+  })();
+  (function () {
+    /* Le « J'aime » du Fil : il bat à l'appui, et se retire sans anneau */
+    var bouton = document.querySelector('.jaime');
+    var nombre = document.getElementById('nb-jaime');
+    var base = parseInt(nombre.textContent, 10);
+    bouton.addEventListener('click', function () {
+      var aime = bouton.getAttribute('aria-pressed') !== 'true';
+      bouton.setAttribute('aria-pressed', String(aime));
+      nombre.textContent = base + (aime ? 1 : 0);
+      bouton.classList.remove('bat');
+      if (aime && !calme) { void bouton.offsetWidth; bouton.classList.add('bat'); }
+    });
+    bouton.addEventListener('animationend', function () { bouton.classList.remove('bat'); });
+  })();
+  (function () {
+    /* Le commutateur de langue retient le choix et garde la section en cours */
+    document.querySelectorAll('.langues a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { localStorage.setItem('soulsyncro.langue', a.getAttribute('data-langue')); } catch (e) {}
+        a.href = a.getAttribute('href').split('#')[0] + location.hash;
+      });
+    });
+  })();
+  (function () {
+    var piste = document.querySelector('.piste');
+    var diapos = piste.querySelectorAll('.diapo');
+    var prec = document.getElementById('precedente');
+    var suiv = document.getElementById('suivante');
+    var actuelle = document.getElementById('diapo-actuelle');
+    function index() {
+      var pas = diapos[1].offsetLeft - diapos[0].offsetLeft;
+      return Math.round(piste.scrollLeft / pas);
+    }
+    function maj() {
+      var i = index();
+      actuelle.textContent = Math.min(i + 1, diapos.length);
+      prec.disabled = piste.scrollLeft <= 2;
+      suiv.disabled = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 2;
+    }
+    function aller(sens) {
+      var i = Math.max(0, Math.min(diapos.length - 1, index() + sens));
+      piste.scrollTo({ left: diapos[i].offsetLeft - diapos[0].offsetLeft });
+    }
+    prec.addEventListener('click', function () { aller(-1); });
+    suiv.addEventListener('click', function () { aller(1); });
+    piste.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); aller(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); aller(-1); }
+    });
+    piste.addEventListener('scroll', function () { window.requestAnimationFrame(maj); }, { passive: true });
+    window.addEventListener('resize', maj);
+    maj();
+  })();
+</script>
+</body>
+</html>
