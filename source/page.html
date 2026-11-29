@@ -49,6 +49,9 @@
   .aller-au-contenu:focus { left: 1rem; top: 1rem; }
   h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 700; line-height: 1.15; margin: 0; text-wrap: balance; }
   .surtitre { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terre); margin-bottom: 0.75rem; }
+  /* Sur les fonds teintés, la terre cuite claire tombe sous 4,5:1 en petit texte (audit du 29 nov. 2026) :
+     la terre cuite foncée y passe à 5,7:1. Le logo garde ses couleurs. */
+  .fil .surtitre, .images .surtitre, .final .surtitre, .final .petit-texte a { color: var(--terre-fonce); }
   .icone { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* Le logo, comme dans l'application (Logo.tsx) */
@@ -464,7 +467,7 @@
                   <div class="auteur">
                     <img class="avatar" src="{{=racine}}images/profil-kouadio.webp" alt="">
                     <div class="qui"><b>Kouadio</b><small>{{pub2_quand|Hier}}</small></div>
-                    <span class="sync" role="img" aria-label="{{pub2_sync_aria|Sync Score 74, bonne}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span aria-hidden="true">{{pub2_sync|74 bonne}}</span></span>
+                    <span class="sync" role="img" aria-label="{{pub2_sync_aria|Sync Score 82, bonne}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span aria-hidden="true">{{pub2_sync|82 bonne}}</span></span>
                   </div>
                   <p class="legende">{{pub2_legende|Clôture des comptes terminée. Ce week-end, je souffle.}}</p>
                   <img class="media" src="{{=racine}}images/fil-commande.webp" width="560" height="747" alt="{{pub2_alt|Photo générée par IA : Kouadio sourit en lisant un message sur son téléphone}}" loading="lazy">
@@ -596,7 +599,7 @@
 <footer>
   <div class="contenu">
     <div>
-      <span class="signature" aria-label="SoulSyncro"><span class="nom-marque" aria-hidden="true">Soul<span class="syncro">Syncro</span><span class="point"></span></span></span>
+      <span class="signature"><span class="nom-marque">Soul<span class="syncro">Syncro</span><span class="point"></span></span></span>
       <p>AFFRONTRY — RCCM CI-ABJ-05-2026 — Abidjan, Cocody, 2 Plateaux.<br><a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a> · +225 07 87 07 64 83</p>
     </div>
     <nav aria-label="Documents">
