@@ -54,6 +54,17 @@
     --logo-nom: #2B1D14; --logo-syncro: #B8502A; --logo-point: #1E6B52; --logo-fond: #F7E4D9;
     --ombre: 0 18px 50px -20px rgba(43, 29, 20, 0.35);
     color-scheme: light;
+    /* L'argile de l'application (soulsyncro/src/theme/relief.ts, choisie le 29 nov. 2026), pour les
+       deux téléphones dessinés : ce qu'on touche est en relief, ce qu'on lit est gravé. Valeurs
+       réduites d'un tiers, à l'échelle du dessin. */
+    --argile-modele: linear-gradient(170deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%, rgba(43, 29, 20, 0.07) 100%);
+    --argile-releve: 0 14px 20px -10px rgba(43, 29, 20, 0.45), 0 4px 7px -2px rgba(43, 29, 20, 0.12), inset 0 2px 1px rgba(255, 255, 255, 0.9), inset 0 -4px 8px rgba(43, 29, 20, 0.08);
+    --argile-petit: 0 4px 7px -3px rgba(43, 29, 20, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 4px rgba(43, 29, 20, 0.07);
+    --argile-grave: inset 0 3px 6px rgba(43, 29, 20, 0.2), inset 0 -1.5px 0 rgba(255, 255, 255, 0.9);
+    --argile-appuye: 0 1px 3px -1px rgba(43, 29, 20, 0.35), inset 0 2px 5px rgba(43, 29, 20, 0.22);
+    /* Un bouton plein garde sa couleur, sans dégradé : seules les ombres lui donnent du volume. */
+    --argile-email-terre: 0 7px 11px -4px rgba(184, 80, 42, 0.5), inset 0 1.5px 1px rgba(227, 185, 170, 0.7), inset 0 -3px 4px rgba(92, 40, 21, 0.35);
+    --argile-lettres: 0 2px 6px rgba(43, 29, 20, 0.22);
   }
 
   * { box-sizing: border-box; }
@@ -159,32 +170,34 @@
   .telephone { position: relative; width: 280px; border-radius: 42px; padding: 12px; background: #1B120D; box-shadow: var(--ombre); animation: flotte 7s ease-in-out infinite; }
   @keyframes flotte { 50% { transform: translateY(-8px); } }
   .ecran { border-radius: 32px; overflow: hidden; background: #FDF7F0; color: #2B1D14; }
-  .ecran .barre { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 8px; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.05rem; }
-  .ecran .barre span { font-family: "Cabin", sans-serif; font-weight: 400; font-size: 0.75rem; color: #736253; }
-  .profil { margin: 0 12px; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid #E1D3C3; }
+  .ecran .barre { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 8px; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.05rem; text-shadow: var(--argile-lettres); }
+  .ecran .barre span { font-family: "Cabin", sans-serif; font-weight: 400; font-size: 0.75rem; color: #736253; text-shadow: none; }
+  .profil { margin: 0 12px; border-radius: 22px; overflow: hidden; background: #fff var(--argile-modele); box-shadow: var(--argile-releve); }
   .portrait { height: 190px; position: relative; background: #EBC3AE; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
   .profil .infos { transition: opacity 0.25s ease; }
   .profil.change .portrait img, .profil.change .infos { opacity: 0; }
-  .verifie { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1E6B52; font-size: 0.72rem; font-weight: 700; }
+  .verifie { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #1E6B52; font-size: 0.72rem; font-weight: 700; box-shadow: var(--argile-petit); }
   .verifie .icone { width: 14px; height: 14px; }
   .profil .infos { padding: 12px 14px 14px; }
   .profil .nom { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.1rem; }
   .profil .lieu { font-size: 0.78rem; color: #736253; }
-  .score { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 8px; padding: 4px 10px; border-radius: 999px; background: #DDEDE5; color: #1E6B52; font-size: 0.78rem; font-weight: 700; }
+  .score { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 8px; padding: 4px 10px; border-radius: 999px; background: #DDEDE5; color: #1E6B52; font-size: 0.78rem; font-weight: 700; box-shadow: var(--argile-petit); }
   .score i { width: 8px; height: 8px; border-radius: 50%; background: #1E6B52; }
   .raison { display: flex; gap: 6px; font-size: 0.8rem; line-height: 1.35; margin-top: 5px; }
   .raison .icone { width: 14px; height: 14px; color: #1E6B52; margin-top: 2px; }
   .raison.vigilance .icone { color: #8A5B17; }
   .gestes { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 14px 0 12px; }
-  .geste { display: grid; place-items: center; padding: 0; border-radius: 50%; background: #fff; border: 1px solid #E1D3C3; box-shadow: 0 4px 12px -6px rgba(43,29,20,0.35); cursor: pointer; transition: transform 0.15s ease; }
+  .geste { display: grid; place-items: center; padding: 0; border-radius: 50%; background: #fff var(--argile-modele); border: 0; box-shadow: var(--argile-releve); cursor: pointer; transition: transform 0.15s ease; }
   .geste:hover { transform: scale(1.06); }
-  .geste:active { transform: scale(0.94); }
+  /* Sous le doigt, il s'enfonce, comme dans l'application */
+  .geste:active { transform: translateY(1px) scale(0.96); box-shadow: var(--argile-appuye); }
   .geste:focus-visible { outline: 3px solid #B8502A; outline-offset: 3px; }
   .gestes .grand { width: 52px; height: 52px; }
   .gestes .petit { width: 44px; height: 44px; color: #C98B2B; }
   .gestes .passer { color: #736253; }
-  .gestes .aimer { background: #B8502A; border-color: #B8502A; color: #fff; }
+  .gestes .aimer { background: #B8502A; color: #fff; box-shadow: var(--argile-email-terre); }
+  .gestes .aimer:active { box-shadow: var(--argile-appuye); }
   .ecran .tissu { --fond: #FDF7F0; }
   .legende-illustration { text-align: center; font-size: 0.78rem; color: var(--pale); margin-top: 0.75rem; }
 
@@ -230,16 +243,17 @@
   .ecran-fil .defile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(rgba(253, 247, 240, 0), #FDF7F0); pointer-events: none; }
   .statuts { display: flex; gap: 8px; padding: 16px 12px 6px; }
   .statut { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 56px; font-size: 0.66rem; line-height: 1.2; }
-  .statut .rond { width: 50px; height: 50px; border-radius: 50%; padding: 2px; border: 2px solid #B8502A; overflow: hidden; }
+  .statut .rond { width: 50px; height: 50px; border-radius: 50%; padding: 2px; border: 2px solid #B8502A; overflow: hidden; box-shadow: var(--argile-petit); }
   .statut .rond img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
   .statut .ajouter { display: grid; place-items: center; border: 2px dashed #C9B8A6; background: #F7E4D9; color: #B8502A; }
   .statut .ajouter .icone { width: 20px; height: 20px; }
   .tete-fil { display: flex; align-items: center; gap: 10px; padding: 8px 12px 6px; }
-  .tete-fil .titre-fil { margin-right: auto; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.3rem; }
-  .tete-fil .cloche { width: 18px; height: 18px; }
-  .tete-fil .publier { display: inline-flex; align-items: center; gap: 3px; padding: 5px 11px 5px 8px; border-radius: 999px; background: #B8502A; color: #fff; font-size: 0.72rem; font-weight: 700; }
+  .tete-fil .titre-fil { margin-right: auto; font-family: "Fraunces", serif; font-weight: 700; font-size: 1.3rem; text-shadow: var(--argile-lettres); }
+  .tete-fil .cloche { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #fff var(--argile-modele); box-shadow: var(--argile-petit); }
+  .tete-fil .publier { display: inline-flex; align-items: center; gap: 3px; padding: 5px 11px 5px 8px; border-radius: 999px; background: #B8502A; color: #fff; font-size: 0.72rem; font-weight: 700; box-shadow: var(--argile-email-terre); }
   .tete-fil .publier .icone { width: 13px; height: 13px; }
-  .pub { padding: 8px 12px 6px; }
+  /* Une publication est une carte en relief, comme PostCard dans l'application */
+  .pub { margin: 8px 10px 12px; padding: 10px 10px 4px; border-radius: 18px; background: #fff var(--argile-modele); box-shadow: var(--argile-releve); }
   .pub .auteur { display: flex; align-items: center; gap: 8px; }
   .pub .avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
   .pub .qui { margin-right: auto; line-height: 1.2; }
@@ -265,7 +279,8 @@
   @keyframes bat { 0% { transform: scale(1); } 30% { transform: scale(0.72); } 65% { transform: scale(1.22); } 100% { transform: scale(1); } }
   @keyframes anneau { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(2.3); opacity: 0; } }
   /* La citation : pas quelqu'un, donc ni avatar ni bouton ; un serif, la teinte la plus sourde */
-  .citation-fil { margin: 6px 0; padding: 8px 16px 10px; background: #F6EBDF; border-top: 1px solid #E1D3C3; border-bottom: 1px solid #E1D3C3; }
+  /* Gravée : la carte n'est pas quelqu'un, on la lit sans la toucher */
+  .citation-fil { margin: 8px 10px 12px; padding: 8px 14px 10px; border-radius: 16px; background: #F6EBDF; box-shadow: var(--argile-grave); }
   .citation-fil .guillemet { height: 18px; font-family: Georgia, serif; font-size: 2rem; line-height: 1; color: #B8502A; opacity: 0.6; }
   .citation-fil .texte { font-family: Georgia, "Times New Roman", serif; font-size: 0.86rem; line-height: 1.38; }
   .citation-fil .sens { margin-top: 4px; font-size: 0.68rem; line-height: 1.3; color: #56453A; }
