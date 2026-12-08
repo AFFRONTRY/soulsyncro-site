@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoulSyncro — dating that starts with who you are</title>
-<meta name="description" content="SoulSyncro: dating by personality, with a feed to share your life. Verification badge, free messaging. Coming soon to Google Play.">
+<title>SoulSyncro — dating app in Côte d'Ivoire, built on personality</title>
+<meta name="description" content="Dating app in Abidjan and across Côte d'Ivoire: a personality test, your Sync Score with every profile, a verification badge and free messaging. Coming soon to Google Play.">
 <link rel="canonical" href="https://soulsyncro.ci/en/">
 <!-- Ce qui s'affiche quand on partage le lien (WhatsApp, Facebook…). L'image vient de source/visuels/apercu.html. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SoulSyncro">
-<meta property="og:title" content="SoulSyncro — dating that starts with who you are">
-<meta property="og:description" content="SoulSyncro: dating by personality, with a feed to share your life. Verification badge, free messaging. Coming soon to Google Play.">
+<meta property="og:title" content="SoulSyncro — dating app in Côte d'Ivoire, built on personality">
+<meta property="og:description" content="Dating app in Abidjan and across Côte d'Ivoire: a personality test, your Sync Score with every profile, a verification badge and free messaging. Coming soon to Google Play.">
 <meta property="og:url" content="https://soulsyncro.ci/en/">
 <meta property="og:image" content="https://soulsyncro.ci/images/apercu-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,6 +29,49 @@
 <link rel="alternate" hreflang="en" href="https://soulsyncro.ci/en/">
 <link rel="alternate" hreflang="x-default" href="https://soulsyncro.ci/">
 <meta name="theme-color" content="#FDF7F0">
+<!-- Fiche d'identité pour les moteurs de recherche (schema.org) : le nom, le logo et l'adresse de
+     l'entreprise. Les accolades restent sur des lignes séparées : construire.mjs refuse deux
+     accolades collées, la marque de ses propres modèles. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soulsyncro.ci/#organisation",
+      "name": "SoulSyncro",
+      "legalName": "AFFRONTRY",
+      "url": "https://soulsyncro.ci/",
+      "logo": "https://soulsyncro.ci/images/icone-192.png",
+      "email": "contact@soulsyncro.ci",
+      "telephone": "+225 07 87 07 64 83",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cocody, 2 Plateaux",
+        "addressLocality": "Abidjan",
+        "addressCountry": "CI"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Côte d'Ivoire"
+      },
+      "sameAs": [
+        "https://www.instagram.com/soul.syncro/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soulsyncro.ci/#site",
+      "url": "https://soulsyncro.ci/",
+      "name": "SoulSyncro",
+      "inLanguage": ["fr", "en"],
+      "publisher": {
+        "@id": "https://soulsyncro.ci/#organisation"
+      }
+    }
+  ]
+}
+</script>
 <meta name="color-scheme" content="light">
 <script>
   /* La langue choisie une fois est gardée pour les visites suivantes, sur ce navigateur seulement. */
@@ -340,6 +383,16 @@
   .paiement { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: var(--surface); color: var(--attenue); }
   .paiement .icone { color: var(--terre); }
 
+  /* Questions fréquentes : des volets qui s'ouvrent sans script, lisibles par les moteurs de recherche. */
+  .questions { display: grid; gap: 0.75rem; max-width: 48rem; }
+  .questions details { background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; }
+  .questions summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: 0.9rem 1.4rem; font-weight: 700; font-size: 1.05rem; }
+  .questions summary::-webkit-details-marker { display: none; }
+  .questions summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; color: var(--terre); transition: transform 0.2s; }
+  .questions details[open] summary::after { transform: rotate(45deg); }
+  .questions summary:focus-visible { outline: 2px solid var(--terre); outline-offset: 2px; border-radius: 18px; }
+  .questions details p { margin: 0; padding: 0 1.4rem 1.25rem; color: var(--attenue); }
+
   /* Diaporama des visuels : défilement au doigt, boutons et clavier, jamais automatique */
   .images { background: var(--surface); }
   .carrousel { position: relative; }
@@ -403,7 +456,7 @@
   <section class="accroche">
     <div class="contenu">
       <div>
-        <span class="surtitre">Dating and social network · Côte d'Ivoire</span>
+        <span class="surtitre">Your social dating network · Abidjan and around the world</span>
         <h1>Dating that starts with <em>who you are</em>, not with a photo.</h1>
         <p class="chapeau">A personality test, a Sync Score that tells you why you'd get on, and a feed to follow the lives of the people who suit you. With a badge that proves the person in front of you is real.</p>
         <div class="lancement">
@@ -635,6 +688,23 @@
         </ul></div>
       </div>
       <div class="paiement"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>Pay by bank card, or with Orange Money, MTN or Wave in Côte d'Ivoire, right in the app. The first month is half price.</div>
+    </div>
+  </section>
+
+  <section class="bloc" id="questions" aria-labelledby="titre-questions">
+    <div class="contenu">
+      <div class="titre-section">
+        <span class="surtitre">Frequently asked questions</span>
+        <h2 id="titre-questions">What people ask us most.</h2>
+      </div>
+      <div class="questions">
+        <details><summary><span>Is <span class="nom-marque en-ligne">Soul<span class="syncro">Syncro</span><span class="point"></span></span> free?</span></summary><p>Yes, to start with: signing up, the test, Discover, the Sync Score and the Feed are free. Writing to your matches will stay free forever. The VIP and Premium plans add visibility and discoveries, never the right to talk.</p></details>
+        <details><summary><span>Which cities can I use it in?</span></summary><p>Abidjan first, and every town in Côte d'Ivoire: you choose your commune from the official list. You can also sign up from abroad with an email address.</p></details>
+        <details><summary><span>How does the Sync Score work?</span></summary><p>When you sign up, you answer 26 everyday situations: 20 about your personality, 6 about your values. The Sync Score compares your answers with each profile's, and tells you what brings you together and the point to watch, if there is one. Photos don't count.</p></details>
+        <details><summary><span>Is it for a serious relationship?</span></summary><p>It's made for connections that last: you meet people close to your personality and values, not just a photo. And your criteria work both ways: you only see people who could be looking for you too.</p></details>
+        <details><summary><span>How do I avoid fake profiles and scams?</span></summary><p>The verification badge asks for a gesture in front of the camera, chosen at random and checked by a person on our team. Photos and videos are analysed, and every report is handled within 48 hours. And the golden rule: never send money to someone you haven't met.</p></details>
+        <details><summary><span>When and where can I download it?</span></summary><p>On 20 December, on Google Play, for Android phones. The app is for adults only, in French and English.</p></details>
+      </div>
     </div>
   </section>
 

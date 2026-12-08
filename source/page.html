@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{titre|SoulSyncro — des rencontres qui commencent par ce que tu es}}</title>
-<meta name="description" content="{{description|SoulSyncro : la rencontre par la personnalité, et un fil pour partager ta vie. Badge de vérification, messagerie gratuite. Bientôt sur Google Play.}}">
+<title>{{titre|SoulSyncro — application de rencontre en Côte d'Ivoire, par la personnalité}}</title>
+<meta name="description" content="{{description|Application de rencontre à Abidjan et partout en Côte d'Ivoire : un test de personnalité, ton Sync Score avec chaque profil, un badge de vérification et une messagerie gratuite. Bientôt sur Google Play.}}">
 <link rel="canonical" href="{{=url}}">
 <!-- Ce qui s'affiche quand on partage le lien (WhatsApp, Facebook…). L'image vient de source/visuels/apercu.html. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SoulSyncro">
-<meta property="og:title" content="{{titre|SoulSyncro — des rencontres qui commencent par ce que tu es}}">
-<meta property="og:description" content="{{description|SoulSyncro : la rencontre par la personnalité, et un fil pour partager ta vie. Badge de vérification, messagerie gratuite. Bientôt sur Google Play.}}">
+<meta property="og:title" content="{{titre|SoulSyncro — application de rencontre en Côte d'Ivoire, par la personnalité}}">
+<meta property="og:description" content="{{description|Application de rencontre à Abidjan et partout en Côte d'Ivoire : un test de personnalité, ton Sync Score avec chaque profil, un badge de vérification et une messagerie gratuite. Bientôt sur Google Play.}}">
 <meta property="og:url" content="{{=url}}">
 <meta property="og:image" content="https://soulsyncro.ci/images/apercu-{{=lang}}.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -28,6 +28,49 @@
 <link rel="alternate" hreflang="en" href="https://soulsyncro.ci/en/">
 <link rel="alternate" hreflang="x-default" href="https://soulsyncro.ci/">
 <meta name="theme-color" content="#FDF7F0">
+<!-- Fiche d'identité pour les moteurs de recherche (schema.org) : le nom, le logo et l'adresse de
+     l'entreprise. Les accolades restent sur des lignes séparées : construire.mjs refuse deux
+     accolades collées, la marque de ses propres modèles. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soulsyncro.ci/#organisation",
+      "name": "SoulSyncro",
+      "legalName": "AFFRONTRY",
+      "url": "https://soulsyncro.ci/",
+      "logo": "https://soulsyncro.ci/images/icone-192.png",
+      "email": "contact@soulsyncro.ci",
+      "telephone": "+225 07 87 07 64 83",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cocody, 2 Plateaux",
+        "addressLocality": "Abidjan",
+        "addressCountry": "CI"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Côte d'Ivoire"
+      },
+      "sameAs": [
+        "https://www.instagram.com/soul.syncro/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soulsyncro.ci/#site",
+      "url": "https://soulsyncro.ci/",
+      "name": "SoulSyncro",
+      "inLanguage": ["fr", "en"],
+      "publisher": {
+        "@id": "https://soulsyncro.ci/#organisation"
+      }
+    }
+  ]
+}
+</script>
 <meta name="color-scheme" content="light">
 <script>
   /* La langue choisie une fois est gardée pour les visites suivantes, sur ce navigateur seulement. */
@@ -339,6 +382,16 @@
   .paiement { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: var(--surface); color: var(--attenue); }
   .paiement .icone { color: var(--terre); }
 
+  /* Questions fréquentes : des volets qui s'ouvrent sans script, lisibles par les moteurs de recherche. */
+  .questions { display: grid; gap: 0.75rem; max-width: 48rem; }
+  .questions details { background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; }
+  .questions summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; padding: 0.9rem 1.4rem; font-weight: 700; font-size: 1.05rem; }
+  .questions summary::-webkit-details-marker { display: none; }
+  .questions summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; color: var(--terre); transition: transform 0.2s; }
+  .questions details[open] summary::after { transform: rotate(45deg); }
+  .questions summary:focus-visible { outline: 2px solid var(--terre); outline-offset: 2px; border-radius: 18px; }
+  .questions details p { margin: 0; padding: 0 1.4rem 1.25rem; color: var(--attenue); }
+
   /* Diaporama des visuels : défilement au doigt, boutons et clavier, jamais automatique */
   .images { background: var(--surface); }
   .carrousel { position: relative; }
@@ -402,7 +455,7 @@
   <section class="accroche">
     <div class="contenu">
       <div>
-        <span class="surtitre">{{accroche_surtitre|Rencontre et réseau social · Côte d'Ivoire}}</span>
+        <span class="surtitre">{{accroche_surtitre|Ton réseau social de rencontre · Abidjan et partout dans le monde}}</span>
         <h1>{{accroche_titre|Des rencontres qui commencent par <em>ce que tu es</em>, pas par une photo.}}</h1>
         <p class="chapeau">{{accroche_chapeau|Un test de personnalité, un Sync Score qui te dit pourquoi vous allez bien ensemble, et un fil pour suivre la vie de ceux qui te correspondent. Avec un badge qui prouve que la personne en face est bien réelle.}}</p>
         <div class="lancement">
@@ -634,6 +687,23 @@
         </ul></div>
       </div>
       <div class="paiement"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>{{paiement|Paiement par Orange Money, MTN, Wave ou carte bancaire, directement dans l'application. Le premier mois est à moitié prix.}}</div>
+    </div>
+  </section>
+
+  <section class="bloc" id="questions" aria-labelledby="titre-questions">
+    <div class="contenu">
+      <div class="titre-section">
+        <span class="surtitre">{{faq_surtitre|Questions fréquentes}}</span>
+        <h2 id="titre-questions">{{faq_titre|Ce qu'on nous demande le plus.}}</h2>
+      </div>
+      <div class="questions">
+        <details><summary><span>{{faq1_q|[[marque]] est-elle gratuite ?}}</span></summary><p>{{faq1_r|Oui, pour commencer : l'inscription, le test, la découverte, le Sync Score et le fil sont gratuits. Écrire à tes matchs le restera pour toujours. Les formules VIP et Premium ajoutent de la visibilité et des découvertes, jamais le droit de parler.}}</p></details>
+        <details><summary><span>{{faq2_q|Dans quelles villes peut-on l'utiliser ?}}</span></summary><p>{{faq2_r|À Abidjan d'abord, et dans toutes les villes de Côte d'Ivoire : tu choisis ta commune dans la liste officielle. L'inscription est aussi ouverte depuis l'étranger, avec une adresse e-mail.}}</p></details>
+        <details><summary><span>{{faq3_q|Comment marche le Sync Score ?}}</span></summary><p>{{faq3_r|À l'inscription, tu réponds à 26 mises en situation de la vie courante : 20 sur ta personnalité, 6 sur tes valeurs. Le Sync Score compare tes réponses à celles de chaque profil, et te dit ce qui vous rapproche et le point de vigilance s'il y en a un. La photo n'y compte pas.}}</p></details>
+        <details><summary><span>{{faq4_q|C'est fait pour une relation sérieuse ?}}</span></summary><p>{{faq4_r|C'est fait pour des rencontres qui tiennent : on te présente des personnes proches de ta personnalité et de tes valeurs, pas seulement une photo. Et tes critères comptent dans les deux sens : tu ne vois que des personnes qui pourraient te chercher aussi.}}</p></details>
+        <details><summary><span>{{faq5_q|Comment éviter les faux profils et les arnaques ?}}</span></summary><p>{{faq5_r|Le badge de vérification demande un geste devant la caméra, tiré au hasard et vérifié par une personne de l'équipe. Photos et vidéos sont analysées, et chaque signalement est traité sous 48 heures. Et la règle d'or : n'envoie jamais d'argent à quelqu'un que tu n'as pas rencontré.}}</p></details>
+        <details><summary><span>{{faq6_q|Quand et où la télécharger ?}}</span></summary><p>{{faq6_r|Le 20 décembre, sur Google Play, pour les téléphones Android. L'application est réservée aux personnes majeures, en français et en anglais.}}</p></details>
+      </div>
     </div>
   </section>
 
