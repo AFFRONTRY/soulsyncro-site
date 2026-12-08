@@ -427,6 +427,29 @@
   footer nav a { color: var(--attenue); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
   footer nav a:hover { color: var(--terre); }
   footer p { margin: 0.75rem 0 0; }
+
+  /* « Nous écrire » : une fenêtre par-dessus la page (dialog natif : Échap, focus, fond inerte). */
+  .contact { width: min(34rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 0; border: 1px solid var(--bord); border-radius: 24px; background: var(--fond); color: var(--texte); box-shadow: var(--ombre); }
+  .contact::backdrop { background: rgba(43, 29, 20, 0.55); }
+  .contact form { display: grid; gap: 1rem; padding: 1.5rem; }
+  @media (min-width: 640px) { .contact form { padding: 2rem; } }
+  .contact .haut { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  .contact h2 { font-size: 1.7rem; }
+  .contact .intro { margin: 0; color: var(--attenue); }
+  .contact .fermer-contact { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--bord); border-radius: 50%; background: var(--carte); color: var(--texte); cursor: pointer; }
+  .contact .fermer-contact:focus-visible, .contact input:focus-visible, .contact select:focus-visible, .contact textarea:focus-visible { outline: 3px solid var(--terre); outline-offset: 2px; }
+  .contact label { display: grid; gap: 0.35rem; font-weight: 700; }
+  .contact input, .contact select, .contact textarea { width: 100%; min-height: 48px; padding: 0.7rem 0.9rem; border: 1px solid var(--bord); border-radius: 14px; background: var(--carte); color: var(--texte); font: inherit; font-weight: 400; }
+  .contact textarea { min-height: 9rem; resize: vertical; }
+  .contact .aide { font-weight: 400; font-size: 0.88rem; color: var(--pale); }
+  .contact .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .contact .mention { margin: 0; font-size: 0.88rem; color: var(--pale); }
+  .contact button[type="submit"] { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  .contact button[type="submit"]:disabled { opacity: 0.6; cursor: default; transform: none; }
+  .contact .etat { margin: 0; padding: 0.8rem 1rem; border-radius: 14px; font-weight: 700; }
+  .contact .etat[hidden] { display: none; }
+  .contact .etat.bien { background: var(--vert-doux); color: var(--vert); }
+  .contact .etat.mal { background: var(--terre-doux); color: var(--terre-fonce); }
 </style>
 </head>
 <body>
@@ -719,7 +742,7 @@
         <h2>See you on 20 December.</h2>
         <p><span class="nom-marque en-ligne">Soul<span class="syncro">Syncro</span><span class="point"></span></span> is coming to Google Play for Android, starting in Abidjan. Sign up with an Ivorian number or an email address.</p>
         <span class="bouton bouton-plein" aria-disabled="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Coming soon to Google Play</span>
-        <p class="petit-texte">For adults only · In French and English · A question? <a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a></p>
+        <p class="petit-texte">For adults only · In French and English · A question? <a href="#contact">Write to us</a></p>
         </div>
       </div>
     </div>
@@ -736,10 +759,39 @@
     <nav aria-label="Documents">
       <a href="https://affrontry.github.io/soulsyncro-legal/confidentialite.html">Privacy (in French)</a>
       <a href="https://affrontry.github.io/soulsyncro-legal/cgu.html">Terms of use (in French)</a>
-      <a href="mailto:contact@soulsyncro.ci">Contact us</a>
+      <a href="#contact">Contact us</a>
     </nav>
   </div>
 </footer>
+<dialog class="contact" id="contact" aria-labelledby="contact-titre">
+  <form id="formulaire-contact" novalidate>
+    <div class="haut">
+      <h2 id="contact-titre">Contact us</h2>
+      <button type="button" class="fermer-contact" aria-label="Close"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="intro">A question, a problem with the app, an idea? We'll reply by email.</p>
+    <label>Your first name<input name="nom" autocomplete="given-name" maxlength="80" required></label>
+    <label>Your email address<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+    <label>Subject
+      <select name="sujet">
+        <option value="question">A question</option>
+        <option value="application">A problem with the app</option>
+        <option value="compte">My account or my data</option>
+        <option value="partenariat">Press or partnership</option>
+        <option value="autre">Other</option>
+      </select>
+    </label>
+    <label>Your message <span class="aide">At least 20 characters.</span><textarea name="message" minlength="20" maxlength="3000" required></textarea></label>
+    <!-- Le pot de miel : invisible pour un humain, rempli par un robot. Rempli, rien ne part. -->
+    <div class="piege" aria-hidden="true"><label>Site web<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+    <p class="mention">Your first name, your address and your message reach us by email and are only used to reply to you. <a href="https://affrontry.github.io/soulsyncro-legal/confidentialite.html">Privacy (in French)</a></p>
+    <p class="etat bien" data-etat="ok" role="status" hidden>Thank you, your message has been sent. We'll reply by email.</p>
+    <p class="etat mal" data-etat="invalide" role="alert" hidden>Check your first name, your email address and your message (at least 20 characters).</p>
+    <p class="etat mal" data-etat="trop" role="alert" hidden>Too many messages at once. Try again in an hour, or write to <a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a></p>
+    <p class="etat mal" data-etat="panne" role="alert" hidden>Sending failed. Try again, or write directly to <a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a></p>
+    <button type="submit" class="bouton bouton-plein">Send</button>
+  </form>
+</dialog>
 <script>
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function () {
@@ -834,6 +886,56 @@
     piste.addEventListener('scroll', function () { window.requestAnimationFrame(maj); }, { passive: true });
     window.addEventListener('resize', maj);
     maj();
+  })();
+  (function () {
+    /* « Nous écrire » : la fenêtre s'ouvre sur les liens #contact, et à l'arrivée sur …/#contact.
+       Le message part à la fonction ecrire-depuis-le-site (dépôt soulsyncro, 0253), qui l'envoie par e-mail. */
+    var fenetre = document.getElementById('contact');
+    var form = document.getElementById('formulaire-contact');
+    var bouton = form.querySelector('button[type="submit"]');
+    var texteBouton = bouton.textContent;
+    var ouvertLe = 0;
+    function montrer(etat) {
+      form.querySelectorAll('[data-etat]').forEach(function (p) { p.hidden = p.getAttribute('data-etat') !== etat; });
+    }
+    function ouvrir() {
+      if (fenetre.open) return;
+      montrer(null);
+      ouvertLe = Date.now();
+      fenetre.showModal();
+    }
+    document.querySelectorAll('a[href="#contact"]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); ouvrir(); });
+    });
+    if (location.hash === '#contact') ouvrir();
+    form.querySelector('.fermer-contact').addEventListener('click', function () { fenetre.close(); });
+    fenetre.addEventListener('click', function (e) { if (e.target === fenetre) fenetre.close(); });
+    fenetre.addEventListener('close', function () {
+      if (location.hash === '#contact') history.replaceState(null, '', location.pathname);
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(form);
+      var email = String(d.get('email') || '').trim();
+      var message = String(d.get('message') || '').trim();
+      if (!String(d.get('nom') || '').trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || message.length < 20) { montrer('invalide'); return; }
+      bouton.disabled = true;
+      bouton.textContent = '…';
+      fetch('https://pezfgziqkqhoyazlrxrd.supabase.co/functions/v1/ecrire-depuis-le-site', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nom: d.get('nom'), email: email, sujet: d.get('sujet'), message: message,
+          site_web: d.get('site_web'), duree_ms: Date.now() - ouvertLe, langue: 'en'
+        })
+      }).then(function (r) {
+        if (r.ok) { form.reset(); montrer('ok'); }
+        else montrer(r.status === 429 ? 'trop' : r.status === 400 ? 'invalide' : 'panne');
+      }).catch(function () { montrer('panne'); }).then(function () {
+        bouton.disabled = false;
+        bouton.textContent = texteBouton;
+      });
+    });
   })();
 </script>
 </body>
