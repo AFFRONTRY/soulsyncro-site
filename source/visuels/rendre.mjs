@@ -4,7 +4,7 @@
 //   node source/visuels/rendre.mjs
 //
 // puppeteer-core n'est pas une dépendance du site : il est installé hors des
-// dépôts, dans E:\APP DE REMCONTRE\outils\puppeteer, et pilote le Chrome déjà
+// dépôts, dans E:\APP DE RENCONTRE\outils\puppeteer, et pilote le Chrome déjà
 // installé. PUPPETEER_DIR et CHROME permettent de changer l'un ou l'autre.
 
 import { createRequire } from 'node:module';

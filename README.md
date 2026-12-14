@@ -22,7 +22,7 @@ Le français est la langue de référence. L'anglais est britannique, comme l'ap
   (`soulsyncro/facebook/sources/posts-lot-*.html`).
 - En anglais : `images/en/*.webp`, dessinés par `source/visuels/visuels-en.html` et
   photographiés par `node source/visuels/rendre.mjs` (puppeteer-core, installé dans
-  `E:\APP DE REMCONTRE\outils\puppeteer`).
+  `E:\APP DE RENCONTRE\outils\puppeteer`).
 
 ## Les autres fichiers à la racine
 
