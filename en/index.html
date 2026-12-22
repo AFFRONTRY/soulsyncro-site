@@ -443,6 +443,8 @@
   .contact textarea { min-height: 9rem; resize: vertical; }
   .contact .aide { font-weight: 400; font-size: 0.88rem; color: var(--pale); }
   .contact .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  /* Le défi anti-robot est invisible le plus souvent : replié, il sort de la grille pour ne pas doubler son écart. */
+  .contact .defi.replie { position: absolute; }
   .contact .mention { margin: 0; font-size: 0.88rem; color: var(--pale); }
   .contact button[type="submit"] { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
   .contact button[type="submit"]:disabled { opacity: 0.6; cursor: default; transform: none; }
@@ -784,10 +786,14 @@
     <label>Your message <span class="aide">At least 20 characters.</span><textarea name="message" minlength="20" maxlength="3000" required></textarea></label>
     <!-- Le pot de miel : invisible pour un humain, rempli par un robot. Rempli, rien ne part. -->
     <div class="piege" aria-hidden="true"><label>Site web<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
-    <p class="mention">Your first name, your address and your message reach us by email and are only used to reply to you. <a href="https://affrontry.github.io/soulsyncro-legal/confidentialite.html">Privacy (in French)</a></p>
+    <!-- Le défi anti-robot de Cloudflare (Turnstile), rendu à la première ouverture. -->
+    <div class="defi replie" id="defi-contact"></div>
+    <p class="mention">Your first name, your address and your message reach us by email and are only used to reply to you. A Cloudflare anti-robot check protects this form. <a href="https://affrontry.github.io/soulsyncro-legal/confidentialite.html">Privacy (in French)</a></p>
     <p class="etat bien" data-etat="ok" role="status" hidden>Thank you, your message has been sent. We'll reply by email.</p>
     <p class="etat mal" data-etat="invalide" role="alert" hidden>Check your first name, your email address and your message (at least 20 characters).</p>
-    <p class="etat mal" data-etat="trop" role="alert" hidden>Too many messages at once. Try again in an hour, or write to <!--email_off--><a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a><!--/email_off--></p>
+    <p class="etat mal" data-etat="trop" role="alert" hidden>Too many messages today. Try again tomorrow, or write to <!--email_off--><a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a><!--/email_off--></p>
+    <p class="etat mal" data-etat="attente" role="alert" hidden>One moment: the anti-robot check isn't finished. If a box appears, tick it, then send again.</p>
+    <p class="etat mal" data-etat="verification" role="alert" hidden>The anti-robot check didn't go through. Try again, or write directly to <!--email_off--><a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a><!--/email_off--></p>
     <p class="etat mal" data-etat="panne" role="alert" hidden>Sending failed. Try again, or write directly to <!--email_off--><a href="mailto:contact@soulsyncro.ci">contact@soulsyncro.ci</a><!--/email_off--></p>
     <button type="submit" class="bouton bouton-plein">Send</button>
   </form>
@@ -889,7 +895,48 @@
   })();
   (function () {
     /* « Nous écrire » : la fenêtre s'ouvre sur les liens #contact, et à l'arrivée sur …/#contact.
-       Le message part à la fonction ecrire-depuis-le-site (dépôt soulsyncro, 0253), qui l'envoie par e-mail. */
+       Le message part à la fonction ecrire-depuis-le-site (dépôt soulsyncro, 0253), qui l'envoie par e-mail.
+       Le défi anti-robot (Cloudflare Turnstile) se charge à la première ouverture, pas pour chaque visiteur.
+       Son jeton part avec le message, et la fonction le fait vérifier par Cloudflare (turnstile.ts). */
+    var CLE_DEFI = '0x4AAAAAAG8nQUCCmShB8VYH';
+    var defi = null, defiEnPanne = false;
+    function chargerDefi() {
+      if (document.getElementById('script-defi')) return;
+      window.quandDefiPret = function () {
+        defi = window.turnstile.render('#defi-contact', {
+          sitekey: CLE_DEFI, action: 'nous-ecrire', language: 'en', theme: 'light', appearance: 'interaction-only',
+          callback: function () { defiEnPanne = false; },
+          'error-callback': function () { defiEnPanne = true; }
+        });
+      };
+      var s = document.createElement('script');
+      s.id = 'script-defi';
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=quandDefiPret';
+      s.async = true;
+      s.onerror = function () { defiEnPanne = true; };
+      document.head.appendChild(s);
+    }
+    /* Le défi ne prend de place que s'il demande un geste (« interaction-only ») : on suit sa hauteur. */
+    var cadreDefi = document.getElementById('defi-contact');
+    if (window.ResizeObserver) new ResizeObserver(function () { cadreDefi.classList.toggle('replie', cadreDefi.offsetHeight === 0); }).observe(cadreDefi);
+    function jetonDefi() {
+      return defi !== null && window.turnstile ? (window.turnstile.getResponse(defi) || '') : '';
+    }
+    /* Jeton pas encore prêt (le défi tourne, ou attend qu'on coche sa case) : on l'attend un moment plutôt que de faire recliquer. */
+    function attendreJeton(delaiMs) {
+      return new Promise(function (resoudre) {
+        var debut = Date.now();
+        (function guetter() {
+          var j = jetonDefi();
+          if (j || defiEnPanne || Date.now() - debut >= delaiMs) resoudre(j);
+          else setTimeout(guetter, 300);
+        })();
+      });
+    }
+    /* Un jeton ne sert qu'une fois : après chaque envoi, on en redemande un. */
+    function relancerDefi() {
+      if (defi !== null && window.turnstile) window.turnstile.reset(defi);
+    }
     var fenetre = document.getElementById('contact');
     var form = document.getElementById('formulaire-contact');
     var bouton = form.querySelector('button[type="submit"]');
@@ -901,6 +948,7 @@
     function ouvrir() {
       if (fenetre.open) return;
       montrer(null);
+      chargerDefi();
       ouvertLe = Date.now();
       fenetre.showModal();
     }
@@ -919,21 +967,29 @@
       var email = String(d.get('email') || '').trim();
       var message = String(d.get('message') || '').trim();
       if (!String(d.get('nom') || '').trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || message.length < 20) { montrer('invalide'); return; }
+      montrer(null);
       bouton.disabled = true;
       bouton.textContent = '…';
-      fetch('https://pezfgziqkqhoyazlrxrd.supabase.co/functions/v1/ecrire-depuis-le-site', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nom: d.get('nom'), email: email, sujet: d.get('sujet'), message: message,
-          site_web: d.get('site_web'), duree_ms: Date.now() - ouvertLe, langue: 'en'
-        })
-      }).then(function (r) {
-        if (r.ok) { form.reset(); montrer('ok'); }
-        else montrer(r.status === 429 ? 'trop' : r.status === 400 ? 'invalide' : 'panne');
-      }).catch(function () { montrer('panne'); }).then(function () {
+      function rendreLeBouton() {
         bouton.disabled = false;
         bouton.textContent = texteBouton;
+      }
+      attendreJeton(15000).then(function (jeton) {
+        if (!jeton) { montrer(defiEnPanne ? 'verification' : 'attente'); rendreLeBouton(); return; }
+        return fetch('https://pezfgziqkqhoyazlrxrd.supabase.co/functions/v1/ecrire-depuis-le-site', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nom: d.get('nom'), email: email, sujet: d.get('sujet'), message: message,
+            site_web: d.get('site_web'), duree_ms: Date.now() - ouvertLe, langue: 'en', jeton_defi: jeton
+          })
+        }).then(function (r) {
+          if (r.ok) { form.reset(); montrer('ok'); }
+          else montrer(r.status === 429 ? 'trop' : r.status === 400 ? 'invalide' : r.status === 403 ? 'verification' : 'panne');
+        }).catch(function () { montrer('panne'); }).then(function () {
+          relancerDefi();
+          rendreLeBouton();
+        });
       });
     });
   })();
