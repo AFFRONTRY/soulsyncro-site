@@ -6,11 +6,11 @@
 export const profils = {
   fr: [
     { photo: 'salimata', alt: "Visage généré par IA d'une femme souriante, pour l'illustration", nom: 'Salimata, 26', lieu: 'Cocody, Abidjan · Infirmière', score: 'Forte compatibilité',
-      r1: 'Vous voyez la famille de la même façon.', r2: "Tous les deux à l'heure aux rendez-vous.", v: 'Toi tu sors souvent, elle préfère le calme.' },
+      r1: 'Vous voyez la famille de la même façon.', r2: "La même ponctualité aux rendez-vous.", v: "Toi, tu sors souvent, elle préfère le calme." },
     { photo: 'kouadio', alt: "Visage généré par IA d'un homme souriant, pour l'illustration", nom: 'Kouadio, 31', lieu: 'Plateau, Abidjan · Comptable', score: 'Bonne compatibilité',
-      r1: 'La foi compte autant pour vous deux.', r2: "Vous aimez tous les deux prévoir à l'avance.", v: 'Il veut des enfants bientôt, toi plus tard.' },
+      r1: 'La foi compte autant pour vous deux.', r2: "Le même goût pour l'organisation.", v: 'Il veut des enfants bientôt, toi plus tard.' },
     { photo: 'prisca', alt: "Visage généré par IA d'une femme souriante, pour l'illustration", nom: 'Prisca, 28', lieu: 'Marcory, Abidjan · Commerçante', score: 'Forte compatibilité',
-      r1: 'Vous voulez tous les deux vous marier.', r2: 'Tous les deux curieux de nouvelles choses.', v: 'Elle aime décider vite, toi tu prends ton temps.' },
+      r1: "Le mariage est un projet pour vous deux.", r2: "La même curiosité pour les choses nouvelles.", v: "Elle aime décider vite ; toi, tu prends ton temps." },
   ],
   en: [
     { photo: 'salimata', alt: 'AI-generated face of a smiling woman, for the illustration', nom: 'Salimata, 26', lieu: 'Cocody, Abidjan · Nurse', score: 'Strong compatibility',

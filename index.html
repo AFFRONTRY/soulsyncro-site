@@ -513,8 +513,8 @@
                   <div class="lieu" id="profil-lieu">Cocody, Abidjan · Infirmière</div>
                   <div class="score"><i></i><span id="profil-score">Forte compatibilité</span></div>
                   <div class="raison"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="profil-r1">Vous voyez la famille de la même façon.</span></div>
-                  <div class="raison"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="profil-r2">Tous les deux à l'heure aux rendez-vous.</span></div>
-                  <div class="raison vigilance"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span id="profil-v">Toi tu sors souvent, elle préfère le calme.</span></div>
+                  <div class="raison"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="profil-r2">La même ponctualité aux rendez-vous.</span></div>
+                  <div class="raison vigilance"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span id="profil-v">Toi, tu sors souvent, elle préfère le calme.</span></div>
                 </div>
               </div>
               <div class="gestes">
@@ -702,7 +702,7 @@
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Le fil, les statuts et le carnet de rencontres</li>
         </ul></div>
         <div class="formule mise-en-avant"><h3>VIP</h3><p class="accroche-formule">Pour savoir qui s'intéresse à toi.</p><ul>
-          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Voir qui t'a liké</li>
+          <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Voir qui a liké ton profil</li>
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Des likes sans limite</li>
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Le détail de ton Sync Score</li>
           <li><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plus de coups de cœur, et plus de profils par jour</li>
@@ -802,7 +802,7 @@
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function () {
     /* Les trois profils fictifs de la découverte (source/profils.mjs) */
-    var profils = [{"photo":"salimata","alt":"Visage généré par IA d'une femme souriante, pour l'illustration","nom":"Salimata, 26","lieu":"Cocody, Abidjan · Infirmière","score":"Forte compatibilité","r1":"Vous voyez la famille de la même façon.","r2":"Tous les deux à l'heure aux rendez-vous.","v":"Toi tu sors souvent, elle préfère le calme."},{"photo":"kouadio","alt":"Visage généré par IA d'un homme souriant, pour l'illustration","nom":"Kouadio, 31","lieu":"Plateau, Abidjan · Comptable","score":"Bonne compatibilité","r1":"La foi compte autant pour vous deux.","r2":"Vous aimez tous les deux prévoir à l'avance.","v":"Il veut des enfants bientôt, toi plus tard."},{"photo":"prisca","alt":"Visage généré par IA d'une femme souriante, pour l'illustration","nom":"Prisca, 28","lieu":"Marcory, Abidjan · Commerçante","score":"Forte compatibilité","r1":"Vous voulez tous les deux vous marier.","r2":"Tous les deux curieux de nouvelles choses.","v":"Elle aime décider vite, toi tu prends ton temps."}];
+    var profils = [{"photo":"salimata","alt":"Visage généré par IA d'une femme souriante, pour l'illustration","nom":"Salimata, 26","lieu":"Cocody, Abidjan · Infirmière","score":"Forte compatibilité","r1":"Vous voyez la famille de la même façon.","r2":"La même ponctualité aux rendez-vous.","v":"Toi, tu sors souvent, elle préfère le calme."},{"photo":"kouadio","alt":"Visage généré par IA d'un homme souriant, pour l'illustration","nom":"Kouadio, 31","lieu":"Plateau, Abidjan · Comptable","score":"Bonne compatibilité","r1":"La foi compte autant pour vous deux.","r2":"Le même goût pour l'organisation.","v":"Il veut des enfants bientôt, toi plus tard."},{"photo":"prisca","alt":"Visage généré par IA d'une femme souriante, pour l'illustration","nom":"Prisca, 28","lieu":"Marcory, Abidjan · Commerçante","score":"Forte compatibilité","r1":"Le mariage est un projet pour vous deux.","r2":"La même curiosité pour les choses nouvelles.","v":"Elle aime décider vite ; toi, tu prends ton temps."}];
     var racine = '';
     var i = 0, carte = document.querySelector('.profil');
     function poser(p) {
