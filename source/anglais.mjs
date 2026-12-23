@@ -10,7 +10,7 @@
 export const anglais = {
   titre: 'SoulSyncro — dating app in Côte d\'Ivoire, built on personality',
   description: 'Dating app in Abidjan and across Côte d\'Ivoire: a personality test, your Sync Score with every profile, a verification badge and free messaging. Coming soon to Google Play.',
-  apercu_alt: 'The SoulSyncro logo, the line “Dating that starts with who you are, not with a photo” and a couple on a terrace in Abidjan, AI-generated photo',
+  apercu_alt: 'The SoulSyncro logo, the line “Your social network for dating. Meeting someone starts with who you are, not with a photo.” and a couple on a terrace in Abidjan, AI-generated photo',
   aller: 'Skip to content',
   accueil: 'SoulSyncro, home',
   nav_comment: 'How it works',
@@ -23,8 +23,8 @@ export const anglais = {
   menu: 'Menu',
   bouton_date: 'Coming soon',
 
-  accroche_surtitre: 'Your social dating network · Abidjan and around the world',
-  accroche_titre: 'Dating that starts with <em>who you are</em>, not with a photo.',
+  accroche_surtitre: 'Abidjan and around the world',
+  accroche_titre: 'Your social network for dating. Meeting someone starts with <em>who you are</em>, not with a photo.',
   accroche_chapeau: "A personality test, a Sync Score that tells you why you'd get on, and a feed to follow the lives of the people who suit you. With a badge that proves the person in front of you is real.",
   bientot: 'Coming soon to Google Play',
   date_lancement: 'Launching <strong>soon</strong> · Android',
